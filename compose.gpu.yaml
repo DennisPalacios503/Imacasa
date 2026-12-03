@@ -1,0 +1,16 @@
+# Usar JUNTO a compose.yaml en un host NVIDIA compatible.
+services:
+  pc08:
+    build:
+      context: .
+      args:
+        TORCH_INDEX: https://download.pytorch.org/whl/cu126
+    environment:
+      DEVICE: cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

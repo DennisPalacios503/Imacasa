@@ -1,0 +1,1948 @@
+{
+ "localizer_sha256": "7df4aa186cce58a01e3d2dba14e8b276df285942f4932f5ef656a2967fac9342",
+ "resumen": {
+  "todas": {
+   "total": 200,
+   "aceptadas": 26
+  },
+  "por_conjunto": {
+   "ajuste": {
+    "total": 29,
+    "aceptadas": 18
+   },
+   "examen": {
+    "total": 5,
+    "aceptadas": 5
+   },
+   "no_usada": {
+    "total": 166,
+    "aceptadas": 3
+   }
+  },
+  "por_clase_auditoria": {
+   "OK aparente": {
+    "total": 2,
+    "aceptadas": 2
+   },
+   "defecto visible": {
+    "total": 1,
+    "aceptadas": 1
+   },
+   "descartada": {
+    "total": 154,
+    "aceptadas": 1
+   },
+   "dudosa": {
+    "total": 43,
+    "aceptadas": 22
+   }
+  }
+ },
+ "fotos": [
+  {
+   "file": "PC08_001_DSC00499.jpg",
+   "id": "DSC00499",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 2354
+  },
+  {
+   "file": "PC08_002_DSC00500.jpg",
+   "id": "DSC00500",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1368
+  },
+  {
+   "file": "PC08_003_DSC00501.jpg",
+   "id": "DSC00501",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1649
+  },
+  {
+   "file": "PC08_004_DSC00502.jpg",
+   "id": "DSC00502",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1450
+  },
+  {
+   "file": "PC08_005_DSC00503.jpg",
+   "id": "DSC00503",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1474
+  },
+  {
+   "file": "PC08_006_DSC00504.jpg",
+   "id": "DSC00504",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1498
+  },
+  {
+   "file": "PC08_007_DSC00505.jpg",
+   "id": "DSC00505",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1515
+  },
+  {
+   "file": "PC08_008_DSC00506.jpg",
+   "id": "DSC00506",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1481
+  },
+  {
+   "file": "PC08_009_DSC00507.jpg",
+   "id": "DSC00507",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1403
+  },
+  {
+   "file": "PC08_010_DSC00508.jpg",
+   "id": "DSC00508",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1491
+  },
+  {
+   "file": "PC08_011_DSC00509.jpg",
+   "id": "DSC00509",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1530
+  },
+  {
+   "file": "PC08_012_DSC00510.jpg",
+   "id": "DSC00510",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1441
+  },
+  {
+   "file": "PC08_013_DSC00511.jpg",
+   "id": "DSC00511",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1537
+  },
+  {
+   "file": "PC08_014_DSC00512.jpg",
+   "id": "DSC00512",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1470
+  },
+  {
+   "file": "PC08_015_DSC00513.jpg",
+   "id": "DSC00513",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1395
+  },
+  {
+   "file": "PC08_016_DSC00514.jpg",
+   "id": "DSC00514",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1452
+  },
+  {
+   "file": "PC08_017_DSC00515.jpg",
+   "id": "DSC00515",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1485
+  },
+  {
+   "file": "PC08_018_DSC00516.jpg",
+   "id": "DSC00516",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1397
+  },
+  {
+   "file": "PC08_019_DSC00517.jpg",
+   "id": "DSC00517",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1451
+  },
+  {
+   "file": "PC08_020_DSC00518.jpg",
+   "id": "DSC00518",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1445
+  },
+  {
+   "file": "PC08_021_DSC00519.jpg",
+   "id": "DSC00519",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1525
+  },
+  {
+   "file": "PC08_022_DSC00520.jpg",
+   "id": "DSC00520",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1476
+  },
+  {
+   "file": "PC08_023_DSC00521.jpg",
+   "id": "DSC00521",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1480
+  },
+  {
+   "file": "PC08_024_DSC00522.jpg",
+   "id": "DSC00522",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1440
+  },
+  {
+   "file": "PC08_025_DSC00523.jpg",
+   "id": "DSC00523",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1524
+  },
+  {
+   "file": "PC08_026_DSC00524.jpg",
+   "id": "DSC00524",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1418
+  },
+  {
+   "file": "PC08_027_DSC00525.jpg",
+   "id": "DSC00525",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1467
+  },
+  {
+   "file": "PC08_028_DSC00526.jpg",
+   "id": "DSC00526",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1458
+  },
+  {
+   "file": "PC08_029_DSC00527.jpg",
+   "id": "DSC00527",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1508
+  },
+  {
+   "file": "PC08_030_DSC00528.jpg",
+   "id": "DSC00528",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1574
+  },
+  {
+   "file": "PC08_031_DSC00529.jpg",
+   "id": "DSC00529",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1385
+  },
+  {
+   "file": "PC08_032_DSC00530.jpg",
+   "id": "DSC00530",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1398
+  },
+  {
+   "file": "PC08_033_DSC00531.jpg",
+   "id": "DSC00531",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1419
+  },
+  {
+   "file": "PC08_034_DSC00532.jpg",
+   "id": "DSC00532",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 2074
+  },
+  {
+   "file": "PC08_035_DSC00533.jpg",
+   "id": "DSC00533",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1569
+  },
+  {
+   "file": "PC08_036_DSC00534.jpg",
+   "id": "DSC00534",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1465
+  },
+  {
+   "file": "PC08_037_DSC00535.jpg",
+   "id": "DSC00535",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1416
+  },
+  {
+   "file": "PC08_038_DSC00536.jpg",
+   "id": "DSC00536",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1487
+  },
+  {
+   "file": "PC08_039_DSC00537.jpg",
+   "id": "DSC00537",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1549
+  },
+  {
+   "file": "PC08_040_DSC00538.jpg",
+   "id": "DSC00538",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1470
+  },
+  {
+   "file": "PC08_041_DSC00539.jpg",
+   "id": "DSC00539",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1339
+  },
+  {
+   "file": "PC08_042_DSC00540.jpg",
+   "id": "DSC00540",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1429
+  },
+  {
+   "file": "PC08_043_DSC00541.jpg",
+   "id": "DSC00541",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1434
+  },
+  {
+   "file": "PC08_044_DSC00542.jpg",
+   "id": "DSC00542",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1452
+  },
+  {
+   "file": "PC08_045_DSC00543.jpg",
+   "id": "DSC00543",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1412
+  },
+  {
+   "file": "PC08_046_DSC00544.jpg",
+   "id": "DSC00544",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1434
+  },
+  {
+   "file": "PC08_047_DSC00545.jpg",
+   "id": "DSC00545",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1471
+  },
+  {
+   "file": "PC08_048_DSC00546.jpg",
+   "id": "DSC00546",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1543
+  },
+  {
+   "file": "PC08_049_DSC00547.jpg",
+   "id": "DSC00547",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1438
+  },
+  {
+   "file": "PC08_050_DSC00548.jpg",
+   "id": "DSC00548",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1438
+  },
+  {
+   "file": "PC08_051_DSC00549.jpg",
+   "id": "DSC00549",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1448
+  },
+  {
+   "file": "PC08_052_DSC00550.jpg",
+   "id": "DSC00550",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1514
+  },
+  {
+   "file": "PC08_053_DSC00551.jpg",
+   "id": "DSC00551",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1472
+  },
+  {
+   "file": "PC08_054_DSC00552.jpg",
+   "id": "DSC00552",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1442
+  },
+  {
+   "file": "PC08_055_DSC00553.jpg",
+   "id": "DSC00553",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1451
+  },
+  {
+   "file": "PC08_056_DSC00554.jpg",
+   "id": "DSC00554",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1428
+  },
+  {
+   "file": "PC08_057_DSC00555.jpg",
+   "id": "DSC00555",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1521
+  },
+  {
+   "file": "PC08_058_DSC00556.jpg",
+   "id": "DSC00556",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1426
+  },
+  {
+   "file": "PC08_059_DSC00557.jpg",
+   "id": "DSC00557",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1482
+  },
+  {
+   "file": "PC08_060_DSC00558.jpg",
+   "id": "DSC00558",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1399
+  },
+  {
+   "file": "PC08_061_DSC00559.jpg",
+   "id": "DSC00559",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1497
+  },
+  {
+   "file": "PC08_062_DSC00560.jpg",
+   "id": "DSC00560",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1408
+  },
+  {
+   "file": "PC08_063_DSC00561.jpg",
+   "id": "DSC00561",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1516
+  },
+  {
+   "file": "PC08_064_DSC00562.jpg",
+   "id": "DSC00562",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1478
+  },
+  {
+   "file": "PC08_065_DSC00563.jpg",
+   "id": "DSC00563",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1465
+  },
+  {
+   "file": "PC08_066_DSC00564.jpg",
+   "id": "DSC00564",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1431
+  },
+  {
+   "file": "PC08_067_DSC00565.jpg",
+   "id": "DSC00565",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1430
+  },
+  {
+   "file": "PC08_068_DSC00566.jpg",
+   "id": "DSC00566",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1439
+  },
+  {
+   "file": "PC08_069_DSC00567.jpg",
+   "id": "DSC00567",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1551
+  },
+  {
+   "file": "PC08_070_DSC00568.jpg",
+   "id": "DSC00568",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1663
+  },
+  {
+   "file": "PC08_071_DSC00569.jpg",
+   "id": "DSC00569",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1425
+  },
+  {
+   "file": "PC08_072_DSC00570.jpg",
+   "id": "DSC00570",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1543
+  },
+  {
+   "file": "PC08_073_DSC00571.jpg",
+   "id": "DSC00571",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1382
+  },
+  {
+   "file": "PC08_074_DSC00572.jpg",
+   "id": "DSC00572",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1452
+  },
+  {
+   "file": "PC08_075_DSC00573.jpg",
+   "id": "DSC00573",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1400
+  },
+  {
+   "file": "PC08_076_DSC00574.jpg",
+   "id": "DSC00574",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1364
+  },
+  {
+   "file": "PC08_077_DSC00575.jpg",
+   "id": "DSC00575",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1422
+  },
+  {
+   "file": "PC08_078_DSC00576.jpg",
+   "id": "DSC00576",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1383
+  },
+  {
+   "file": "PC08_079_DSC00577.jpg",
+   "id": "DSC00577",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1456
+  },
+  {
+   "file": "PC08_080_DSC00578.jpg",
+   "id": "DSC00578",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1418
+  },
+  {
+   "file": "PC08_081_DSC00579.jpg",
+   "id": "DSC00579",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1524
+  },
+  {
+   "file": "PC08_082_DSC00580.jpg",
+   "id": "DSC00580",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1471
+  },
+  {
+   "file": "PC08_083_DSC00581.jpg",
+   "id": "DSC00581",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1406
+  },
+  {
+   "file": "PC08_084_DSC00582.jpg",
+   "id": "DSC00582",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1483
+  },
+  {
+   "file": "PC08_085_DSC00583.jpg",
+   "id": "DSC00583",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1730
+  },
+  {
+   "file": "PC08_086_DSC00584.jpg",
+   "id": "DSC00584",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1493
+  },
+  {
+   "file": "PC08_087_DSC00585.jpg",
+   "id": "DSC00585",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1502
+  },
+  {
+   "file": "PC08_088_DSC00586.jpg",
+   "id": "DSC00586",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1459
+  },
+  {
+   "file": "PC08_089_DSC00587.jpg",
+   "id": "DSC00587",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1419
+  },
+  {
+   "file": "PC08_090_DSC00588.jpg",
+   "id": "DSC00588",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1344
+  },
+  {
+   "file": "PC08_091_DSC00589.jpg",
+   "id": "DSC00589",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1424
+  },
+  {
+   "file": "PC08_092_DSC00590.jpg",
+   "id": "DSC00590",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1356
+  },
+  {
+   "file": "PC08_093_DSC00591.jpg",
+   "id": "DSC00591",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1456
+  },
+  {
+   "file": "PC08_094_DSC00592.jpg",
+   "id": "DSC00592",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1435
+  },
+  {
+   "file": "PC08_095_DSC00593.jpg",
+   "id": "DSC00593",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1459
+  },
+  {
+   "file": "PC08_096_DSC00594.jpg",
+   "id": "DSC00594",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1402
+  },
+  {
+   "file": "PC08_097_DSC00595.jpg",
+   "id": "DSC00595",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1444
+  },
+  {
+   "file": "PC08_098_DSC00596.jpg",
+   "id": "DSC00596",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1643
+  },
+  {
+   "file": "PC08_099_DSC00597.jpg",
+   "id": "DSC00597",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1437
+  },
+  {
+   "file": "PC08_100_DSC00598.jpg",
+   "id": "DSC00598",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1524
+  },
+  {
+   "file": "PC08_101_DSC00599.jpg",
+   "id": "DSC00599",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1451
+  },
+  {
+   "file": "PC08_102_DSC00600.jpg",
+   "id": "DSC00600",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1559
+  },
+  {
+   "file": "PC08_103_DSC00601.jpg",
+   "id": "DSC00601",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1769
+  },
+  {
+   "file": "PC08_104_DSC00602.jpg",
+   "id": "DSC00602",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1488
+  },
+  {
+   "file": "PC08_105_DSC00603.jpg",
+   "id": "DSC00603",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1439
+  },
+  {
+   "file": "PC08_106_DSC00604.jpg",
+   "id": "DSC00604",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1429
+  },
+  {
+   "file": "PC08_107_DSC00605.jpg",
+   "id": "DSC00605",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1558
+  },
+  {
+   "file": "PC08_108_DSC00606.jpg",
+   "id": "DSC00606",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1605
+  },
+  {
+   "file": "PC08_109_DSC00607.jpg",
+   "id": "DSC00607",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1484
+  },
+  {
+   "file": "PC08_110_DSC00608.jpg",
+   "id": "DSC00608",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1420
+  },
+  {
+   "file": "PC08_111_DSC00609.jpg",
+   "id": "DSC00609",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1470
+  },
+  {
+   "file": "PC08_112_DSC00610.jpg",
+   "id": "DSC00610",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1407
+  },
+  {
+   "file": "PC08_113_DSC00611.jpg",
+   "id": "DSC00611",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1436
+  },
+  {
+   "file": "PC08_114_DSC00612.jpg",
+   "id": "DSC00612",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1524
+  },
+  {
+   "file": "PC08_115_DSC00613.jpg",
+   "id": "DSC00613",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1377
+  },
+  {
+   "file": "PC08_116_DSC00614.jpg",
+   "id": "DSC00614",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1350
+  },
+  {
+   "file": "PC08_117_DSC00615.jpg",
+   "id": "DSC00615",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1407
+  },
+  {
+   "file": "PC08_118_DSC00616.jpg",
+   "id": "DSC00616",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1536
+  },
+  {
+   "file": "PC08_119_DSC00617.jpg",
+   "id": "DSC00617",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1469
+  },
+  {
+   "file": "PC08_120_DSC00618.jpg",
+   "id": "DSC00618",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1430
+  },
+  {
+   "file": "PC08_121_DSC00619.jpg",
+   "id": "DSC00619",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1418
+  },
+  {
+   "file": "PC08_122_DSC00620.jpg",
+   "id": "DSC00620",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1520
+  },
+  {
+   "file": "PC08_123_DSC00621.jpg",
+   "id": "DSC00621",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1578
+  },
+  {
+   "file": "PC08_124_DSC00622.jpg",
+   "id": "DSC00622",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1441
+  },
+  {
+   "file": "PC08_125_DSC00623.jpg",
+   "id": "DSC00623",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1472
+  },
+  {
+   "file": "PC08_126_DSC00624.jpg",
+   "id": "DSC00624",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1417
+  },
+  {
+   "file": "PC08_127_DSC00625.jpg",
+   "id": "DSC00625",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1360
+  },
+  {
+   "file": "PC08_128_DSC00626.jpg",
+   "id": "DSC00626",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1409
+  },
+  {
+   "file": "PC08_129_DSC00627.jpg",
+   "id": "DSC00627",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1428
+  },
+  {
+   "file": "PC08_130_DSC00628.jpg",
+   "id": "DSC00628",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1421
+  },
+  {
+   "file": "PC08_131_DSC00629.jpg",
+   "id": "DSC00629",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1532
+  },
+  {
+   "file": "PC08_132_DSC00630.jpg",
+   "id": "DSC00630",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1579
+  },
+  {
+   "file": "PC08_133_DSC00631.jpg",
+   "id": "DSC00631",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1398
+  },
+  {
+   "file": "PC08_134_DSC00632.jpg",
+   "id": "DSC00632",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1501
+  },
+  {
+   "file": "PC08_135_DSC00633.jpg",
+   "id": "DSC00633",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1523
+  },
+  {
+   "file": "PC08_136_DSC00634.jpg",
+   "id": "DSC00634",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1394
+  },
+  {
+   "file": "PC08_137_DSC00434.jpg",
+   "id": "DSC00434",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1553
+  },
+  {
+   "file": "PC08_138_DSC00435.jpg",
+   "id": "DSC00435",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La hoja ocupa un área incompatible. Revisá la distancia de la cámara y el encuadre.",
+   "ms": 1649
+  },
+  {
+   "file": "PC08_139_DSC00436.jpg",
+   "id": "DSC00436",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La hoja ocupa un área incompatible. Revisá la distancia de la cámara y el encuadre.",
+   "ms": 1687
+  },
+  {
+   "file": "PC08_140_DSC00437.jpg",
+   "id": "DSC00437",
+   "set": "examen",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.983,
+   "area_fraction": 0.0399,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 1.0071,
+   "ms": 6636
+  },
+  {
+   "file": "PC08_141_DSC00438.jpg",
+   "id": "DSC00438",
+   "set": "ajuste",
+   "audit_class": "OK aparente",
+   "status": "aceptada",
+   "confidence": 0.985,
+   "area_fraction": 0.0532,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 0.8008,
+   "ms": 8620
+  },
+  {
+   "file": "PC08_142_DSC00439.jpg",
+   "id": "DSC00439",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La hoja ocupa un área incompatible. Revisá la distancia de la cámara y el encuadre.",
+   "ms": 1423
+  },
+  {
+   "file": "PC08_143_DSC00440.jpg",
+   "id": "DSC00440",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "aceptada",
+   "confidence": 0.828,
+   "area_fraction": 0.0213,
+   "touches_frame_edge": false,
+   "verdict": "DEFECTO",
+   "anomaly_score": 1.5756,
+   "ms": 4304
+  },
+  {
+   "file": "PC08_144_DSC00442.jpg",
+   "id": "DSC00442",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1461
+  },
+  {
+   "file": "PC08_145_DSC00443.jpg",
+   "id": "DSC00443",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1419
+  },
+  {
+   "file": "PC08_146_DSC00444.jpg",
+   "id": "DSC00444",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1451
+  },
+  {
+   "file": "PC08_147_DSC00445.jpg",
+   "id": "DSC00445",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.982,
+   "area_fraction": 0.0382,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 1.0024,
+   "ms": 6165
+  },
+  {
+   "file": "PC08_148_DSC00446.jpg",
+   "id": "DSC00446",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "No hay superficie suficiente para ventanas de 48×48. Ampliá la región.",
+   "ms": 1370
+  },
+  {
+   "file": "PC08_149_DSC00447.jpg",
+   "id": "DSC00447",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "No hay superficie suficiente para ventanas de 48×48. Ampliá la región.",
+   "ms": 1447
+  },
+  {
+   "file": "PC08_150_DSC00448.jpg",
+   "id": "DSC00448",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1446
+  },
+  {
+   "file": "PC08_151_DSC00449.jpg",
+   "id": "DSC00449",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.981,
+   "area_fraction": 0.0573,
+   "touches_frame_edge": true,
+   "verdict": "OK",
+   "anomaly_score": 1.1882,
+   "ms": 8645
+  },
+  {
+   "file": "PC08_152_DSC00450.jpg",
+   "id": "DSC00450",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1437
+  },
+  {
+   "file": "PC08_153_DSC00451.jpg",
+   "id": "DSC00451",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La hoja ocupa un área incompatible. Revisá la distancia de la cámara y el encuadre.",
+   "ms": 1565
+  },
+  {
+   "file": "PC08_154_DSC00452.jpg",
+   "id": "DSC00452",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La hoja ocupa un área incompatible. Revisá la distancia de la cámara y el encuadre.",
+   "ms": 1483
+  },
+  {
+   "file": "PC08_155_DSC00453.jpg",
+   "id": "DSC00453",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1427
+  },
+  {
+   "file": "PC08_156_DSC00454.jpg",
+   "id": "DSC00454",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1426
+  },
+  {
+   "file": "PC08_157_DSC00455.jpg",
+   "id": "DSC00455",
+   "set": "examen",
+   "audit_class": "OK aparente",
+   "status": "aceptada",
+   "confidence": 0.983,
+   "area_fraction": 0.0517,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 0.923,
+   "ms": 7673
+  },
+  {
+   "file": "PC08_158_DSC00456.jpg",
+   "id": "DSC00456",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1471
+  },
+  {
+   "file": "PC08_159_DSC00457.jpg",
+   "id": "DSC00457",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.99,
+   "area_fraction": 0.0757,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 1.2224,
+   "ms": 15243
+  },
+  {
+   "file": "PC08_160_DSC00458.jpg",
+   "id": "DSC00458",
+   "set": "examen",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.987,
+   "area_fraction": 0.0837,
+   "touches_frame_edge": false,
+   "verdict": "DEFECTO",
+   "anomaly_score": 1.3905,
+   "ms": 18676
+  },
+  {
+   "file": "PC08_161_DSC00459.jpg",
+   "id": "DSC00459",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.987,
+   "area_fraction": 0.086,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 1.1027,
+   "ms": 18914
+  },
+  {
+   "file": "PC08_162_DSC00460.jpg",
+   "id": "DSC00460",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.99,
+   "area_fraction": 0.1257,
+   "touches_frame_edge": false,
+   "verdict": "DEFECTO",
+   "anomaly_score": 1.3203,
+   "ms": 27600
+  },
+  {
+   "file": "PC08_163_DSC00461.jpg",
+   "id": "DSC00461",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1455
+  },
+  {
+   "file": "PC08_164_DSC00462.jpg",
+   "id": "DSC00462",
+   "set": "ajuste",
+   "audit_class": "defecto visible",
+   "status": "aceptada",
+   "confidence": 0.991,
+   "area_fraction": 0.1465,
+   "touches_frame_edge": false,
+   "verdict": "DEFECTO",
+   "anomaly_score": 1.336,
+   "ms": 35285
+  },
+  {
+   "file": "PC08_165_DSC00463.jpg",
+   "id": "DSC00463",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.992,
+   "area_fraction": 0.157,
+   "touches_frame_edge": false,
+   "verdict": "DEFECTO",
+   "anomaly_score": 1.3843,
+   "ms": 36611
+  },
+  {
+   "file": "PC08_166_DSC00464.jpg",
+   "id": "DSC00464",
+   "set": "examen",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.983,
+   "area_fraction": 0.1598,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 1.1983,
+   "ms": 38672
+  },
+  {
+   "file": "PC08_167_DSC00465.jpg",
+   "id": "DSC00465",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1449
+  },
+  {
+   "file": "PC08_168_DSC00466.jpg",
+   "id": "DSC00466",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La hoja ocupa un área incompatible. Revisá la distancia de la cámara y el encuadre.",
+   "ms": 1408
+  },
+  {
+   "file": "PC08_169_DSC00467.jpg",
+   "id": "DSC00467",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La hoja ocupa un área incompatible. Revisá la distancia de la cámara y el encuadre.",
+   "ms": 1690
+  },
+  {
+   "file": "PC08_170_DSC00468.jpg",
+   "id": "DSC00468",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La hoja tiene muy pocos píxeles de ancho para inspeccionarla. Acercá la cámara.",
+   "ms": 1801
+  },
+  {
+   "file": "PC08_171_DSC00469.jpg",
+   "id": "DSC00469",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La hoja tiene muy pocos píxeles de ancho para inspeccionarla. Acercá la cámara.",
+   "ms": 1428
+  },
+  {
+   "file": "PC08_172_DSC00470.jpg",
+   "id": "DSC00470",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1379
+  },
+  {
+   "file": "PC08_173_DSC00471.jpg",
+   "id": "DSC00471",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La hoja ocupa un área incompatible. Revisá la distancia de la cámara y el encuadre.",
+   "ms": 1471
+  },
+  {
+   "file": "PC08_174_DSC00472.jpg",
+   "id": "DSC00472",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.981,
+   "area_fraction": 0.011,
+   "touches_frame_edge": true,
+   "verdict": "OK",
+   "anomaly_score": 1.1627,
+   "ms": 2501
+  },
+  {
+   "file": "PC08_175_DSC00473.jpg",
+   "id": "DSC00473",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.977,
+   "area_fraction": 0.0119,
+   "touches_frame_edge": true,
+   "verdict": "OK",
+   "anomaly_score": 1.2572,
+   "ms": 2916
+  },
+  {
+   "file": "PC08_176_DSC00474.jpg",
+   "id": "DSC00474",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.975,
+   "area_fraction": 0.0113,
+   "touches_frame_edge": true,
+   "verdict": "DEFECTO",
+   "anomaly_score": 1.2971,
+   "ms": 2678
+  },
+  {
+   "file": "PC08_177_DSC00475.jpg",
+   "id": "DSC00475",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.973,
+   "area_fraction": 0.0555,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 1.174,
+   "ms": 10369
+  },
+  {
+   "file": "PC08_178_DSC00476.jpg",
+   "id": "DSC00476",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.974,
+   "area_fraction": 0.0617,
+   "touches_frame_edge": true,
+   "verdict": "DEFECTO",
+   "anomaly_score": 1.5721,
+   "ms": 10679
+  },
+  {
+   "file": "PC08_179_DSC00477.jpg",
+   "id": "DSC00477",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.979,
+   "area_fraction": 0.0523,
+   "touches_frame_edge": false,
+   "verdict": "DEFECTO",
+   "anomaly_score": 1.3042,
+   "ms": 11581
+  },
+  {
+   "file": "PC08_180_DSC00478.jpg",
+   "id": "DSC00478",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.913,
+   "area_fraction": 0.0428,
+   "touches_frame_edge": false,
+   "verdict": "DEFECTO",
+   "anomaly_score": 1.3671,
+   "ms": 8158
+  },
+  {
+   "file": "PC08_181_DSC00479.jpg",
+   "id": "DSC00479",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.986,
+   "area_fraction": 0.0153,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 1.1257,
+   "ms": 3731
+  },
+  {
+   "file": "PC08_182_DSC00480.jpg",
+   "id": "DSC00480",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.987,
+   "area_fraction": 0.119,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 1.1718,
+   "ms": 26207
+  },
+  {
+   "file": "PC08_183_DSC00481.jpg",
+   "id": "DSC00481",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.98,
+   "area_fraction": 0.1389,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 0.8723,
+   "ms": 32831
+  },
+  {
+   "file": "PC08_184_DSC00482.jpg",
+   "id": "DSC00482",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "No hay suficiente superficie útil para las ventanas del modelo. Revisá escala y encuadre.",
+   "ms": 1397
+  },
+  {
+   "file": "PC08_185_DSC00483.jpg",
+   "id": "DSC00483",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.966,
+   "area_fraction": 0.059,
+   "touches_frame_edge": false,
+   "verdict": "OK",
+   "anomaly_score": 1.1139,
+   "ms": 10118
+  },
+  {
+   "file": "PC08_186_DSC00484.jpg",
+   "id": "DSC00484",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.986,
+   "area_fraction": 0.1802,
+   "touches_frame_edge": true,
+   "verdict": "OK",
+   "anomaly_score": 0.9722,
+   "ms": 43490
+  },
+  {
+   "file": "PC08_187_DSC00485.jpg",
+   "id": "DSC00485",
+   "set": "examen",
+   "audit_class": "dudosa",
+   "status": "aceptada",
+   "confidence": 0.972,
+   "area_fraction": 0.2048,
+   "touches_frame_edge": true,
+   "verdict": "DEFECTO",
+   "anomaly_score": 1.3584,
+   "ms": 48806
+  },
+  {
+   "file": "PC08_188_DSC00486.jpg",
+   "id": "DSC00486",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1637
+  },
+  {
+   "file": "PC08_189_DSC00487.jpg",
+   "id": "DSC00487",
+   "set": "ajuste",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1474
+  },
+  {
+   "file": "PC08_190_DSC00488.jpg",
+   "id": "DSC00488",
+   "set": "no_usada",
+   "audit_class": "dudosa",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1444
+  },
+  {
+   "file": "PC08_191_DSC00489.jpg",
+   "id": "DSC00489",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "No se reconoció una hoja de machete en la imagen. Verificá que la hoja esté completa y visible.",
+   "ms": 1433
+  },
+  {
+   "file": "PC08_192_DSC00490.jpg",
+   "id": "DSC00490",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1362
+  },
+  {
+   "file": "PC08_193_DSC00491.jpg",
+   "id": "DSC00491",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La hoja ocupa un área incompatible. Revisá la distancia de la cámara y el encuadre.",
+   "ms": 1593
+  },
+  {
+   "file": "PC08_194_DSC00492.jpg",
+   "id": "DSC00492",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "Se reconocieron varias hojas u objetos parecidos. Dejá una sola hoja en el encuadre.",
+   "ms": 1425
+  },
+  {
+   "file": "PC08_195_DSC00493.jpg",
+   "id": "DSC00493",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "No se reconoció una hoja de machete en la imagen. Verificá que la hoja esté completa y visible.",
+   "ms": 1323
+  },
+  {
+   "file": "PC08_196_DSC00494.jpg",
+   "id": "DSC00494",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "No se reconoció una hoja de machete en la imagen. Verificá que la hoja esté completa y visible.",
+   "ms": 1362
+  },
+  {
+   "file": "PC08_197_DSC00495.jpg",
+   "id": "DSC00495",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1337
+  },
+  {
+   "file": "PC08_198_DSC00496.jpg",
+   "id": "DSC00496",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "No se reconoció una hoja de machete en la imagen. Verificá que la hoja esté completa y visible.",
+   "ms": 1370
+  },
+  {
+   "file": "PC08_199_DSC00497.jpg",
+   "id": "DSC00497",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1403
+  },
+  {
+   "file": "PC08_200_DSC00498.jpg",
+   "id": "DSC00498",
+   "set": "no_usada",
+   "audit_class": "descartada",
+   "status": "rechazada",
+   "reason": "La forma reconocida no corresponde a una hoja alargada. Revisá perspectiva y oclusiones.",
+   "ms": 1435
+  }
+ ],
+ "alcance": "Comportamiento sobre las fotos del equipo. No mide defectos, precisión ni generalización. Un veredicto DEFECTO no es un defecto físico confirmado."
+}

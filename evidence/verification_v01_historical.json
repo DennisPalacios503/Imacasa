@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-28",
+  "api_contract_tests": "13 passed; 1 dependency deprecation warning",
+  "ruff": "All checks passed",
+  "python_compile": "passed",
+  "real_inference": "PC08_159, PC08_162, PC08_164 compared to Kaggle; absolute p95 difference <0.01",
+  "final_quick_check": "PC08_159 passed after adding model checksum validation and region/image trace fields",
+  "browser": "Login, example load and real inference completed in local browser; screenshot saved",
+  "docker": "NOT RUN: Docker executable unavailable on this host",
+  "github_actions": "Workflow provided; not uploaded or executed remotely",
+  "public_tunnel": "Not configured or published",
+  "industrial_validation": false,
+  "portability": "Windows x86-64 CPU verified. GPU selection unit-tested; NVIDIA execution, Docker and macOS remain unverified.",
+  "performance": "CPU smoke 11.38/88.38/91.61s with concurrent local work; final single quick check 10.31s. Browser case 112.35s. Not a controlled latency benchmark."
+}

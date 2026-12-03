@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "team": "Equipo PC08",
+    "station": "PC08",
+    "version": "0.1.0",
+    "mode": "a",
+    "model": "WideResNet50-2 + ventanas y vecino m\u00e1s cercano, variante experimental",
+    "model_version": "local-window-v0.2",
+    "data_version": "pc08-provisional-2ref-v1",
+    "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+    "threshold": 1.2827057838439941,
+    "timestamp": "2026-11-28T22:30:50.575899+00:00",
+    "confidence_kind": "indice_de_separacion_no_calibrado",
+    "industrial_validation": false,
+    "input": "Superficie de hoja: pol\u00edgono opcional, PNG con alfa, o foto ya recortada. Sin detecci\u00f3n autom\u00e1tica de pieza.",
+    "other_stations": {
+      "PC10": "solo dise\u00f1o",
+      "PC12": "solo dise\u00f1o"
+    }
+  },
+  "results": [
+    {
+      "id": "PC08_159",
+      "kaggle_p95": 1.0651925802230835,
+      "verdict": "OK",
+      "confidence": 0.577987058192607,
+      "mode": "a",
+      "image_size": [
+        1600,
+        1200
+      ],
+      "inference_ms": 11376.64,
+      "anomaly_score": 1.0651946485042572,
+      "threshold": 1.2827057838439941,
+      "windows": 64,
+      "region_coverage": 0.8843273108685055,
+      "request_id": "de8a8a333911429d8de225f7ada581c4",
+      "model_version": "local-window-v0.2",
+      "data_version": "pc08-provisional-2ref-v1",
+      "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+      "confidence_kind": "indice_de_separacion_no_calibrado",
+      "industrial_validation": false,
+      "region_source": "alpha"
+    },
+    {
+      "id": "PC08_162",
+      "kaggle_p95": 1.3370460271835327,
+      "verdict": "DEFECTO",
+      "confidence": 0.52073994616438,
+      "mode": "a",
+      "image_size": [
+        1600,
+        1200
+      ],
+      "inference_ms": 88380.78,
+      "anomaly_score": 1.337047278881073,
+      "threshold": 1.2827057838439941,
+      "windows": 436,
+      "region_coverage": 0.952645914774954,
+      "request_id": "a74c357ae127412aa4d969563050d71e",
+      "model_version": "local-window-v0.2",
+      "data_version": "pc08-provisional-2ref-v1",
+      "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+      "confidence_kind": "indice_de_separacion_no_calibrado",
+      "industrial_validation": false,
+      "region_source": "alpha"
+    },
+    {
+      "id": "PC08_164",
+      "kaggle_p95": 1.2626874446868896,
+      "verdict": "OK",
+      "confidence": 0.5077425078233935,
+      "mode": "a",
+      "image_size": [
+        1200,
+        1600
+      ],
+      "inference_ms": 91607.44,
+      "anomaly_score": 1.2626876711845396,
+      "threshold": 1.2827057838439941,
+      "windows": 374,
+      "region_coverage": 0.9451081331686616,
+      "request_id": "a6462150663641f1af6d3de4abdf2ddd",
+      "model_version": "local-window-v0.2",
+      "data_version": "pc08-provisional-2ref-v1",
+      "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+      "confidence_kind": "indice_de_separacion_no_calibrado",
+      "industrial_validation": false,
+      "region_source": "alpha"
+    }
+  ]
+}

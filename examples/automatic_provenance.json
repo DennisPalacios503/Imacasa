@@ -1,0 +1,32 @@
+[
+  {
+    "file": "auto_PC08_159.png",
+    "source": "PC08_159_DSC00457.jpg",
+    "source_sha256": "727b73167f1f9296e3a5064df1761bbdbfaac7faeeb2be3180f5826294504da9",
+    "sha256": "728875cbdb6b0b1ac6569e2fe2d2515d67c9be013fada6cb9011b2ab13084827",
+    "synthetic_background": true,
+    "original_surface_pixels_preserved": true,
+    "alpha_channel": false,
+    "warning": "Composición hecha con polígono manual previo. No demuestra segmentación en planta."
+  },
+  {
+    "file": "auto_PC08_162.png",
+    "source": "PC08_162_DSC00460.jpg",
+    "source_sha256": "0b449f140828675a033d3abcb8e9a5b100a63411438e308ca3da08dcbc40b297",
+    "sha256": "fa48908f67f8338a6ae6246761908619a58d84c09c995746dbd7991045e8dbae",
+    "synthetic_background": true,
+    "original_surface_pixels_preserved": true,
+    "alpha_channel": false,
+    "warning": "Composición hecha con polígono manual previo. No demuestra segmentación en planta."
+  },
+  {
+    "file": "auto_PC08_164.png",
+    "source": "PC08_164_DSC00462.jpg",
+    "source_sha256": "024adb60db3eddba9c88f64cbe21b1846a3ff4910e263f2d45c9ae87327ca9f0",
+    "sha256": "e4b50ac202a6fdada395a8da3373e3b02fec94e9aaebd2365d16da53be827038",
+    "synthetic_background": true,
+    "original_surface_pixels_preserved": true,
+    "alpha_channel": false,
+    "warning": "Composición hecha con polígono manual previo. No demuestra segmentación en planta."
+  }
+]

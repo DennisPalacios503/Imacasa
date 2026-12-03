@@ -1,0 +1,35 @@
+{
+ "source": "captura_cruda_DSC00437.jpg",
+ "source_sha256": "9fbd5a66c29c5da438469df2de3a305651b8f36f9dce2babcea1c213c6296716",
+ "seed": 1,
+ "count": 3,
+ "defectos": [
+  {
+   "tipo": "rayon",
+   "centro": [
+    496,
+    751
+   ],
+   "pixeles": 265
+  },
+  {
+   "tipo": "mancha",
+   "centro": [
+    594,
+    757
+   ],
+   "pixeles": 1333
+  },
+  {
+   "tipo": "golpe",
+   "centro": [
+    379,
+    750
+   ],
+   "pixeles": 353
+  }
+ ],
+ "output": "sintetico_DSC00437_defectos.png",
+ "output_sha256": "25554b87db4882f5c4a81c25634a1e5d9020a97b452afc9e1fc651acffd01c19",
+ "aviso": "Defectos sintéticos dibujados por el equipo; no son defectos reales de IMACASA."
+}

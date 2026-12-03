@@ -1,0 +1,17 @@
+{
+  "version": "demo-a-v0.2",
+  "mode": "a",
+  "score": "percentil 95 de distancias por ventana",
+  "threshold": 1.2827057838439941,
+  "comparison": "DEFECTO si score_p95 > threshold; OK en otro caso",
+  "derivation": "Máximo p95 de seis controles cruzados de dos referencias provisionales y tres brillos.",
+  "limitations": [
+    "Regla elegida tras análisis exploratorio; no validación independiente.",
+    "OK significa no supera umbral del demo, no conformidad industrial.",
+    "DEFECTO significa desviación respecto a referencias, no defecto confirmado.",
+    "El banco de controles excluye su propia referencia; exploración usa ambas. Distribuciones no equivalentes.",
+    "Solo dos referencias provisionales; brillo sintético no equivale a nueva captura.",
+    "Inferencia depende de región manual; aún no permite inspeccionar arbitrariamente cualquier imagen.",
+    "No genera confidence calibrada ni satisface aún el contrato completo de API."
+  ]
+}

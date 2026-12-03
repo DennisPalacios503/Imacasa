@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+-c constraints.txt
+fastapi==0.115.12
+uvicorn==0.34.2
+python-multipart==0.0.20
+pillow==11.2.1
+numpy==2.2.5
+torch==2.7.0+cpu
+torchvision==0.22.0+cpu
+
+opencv-python-headless==4.11.0.86

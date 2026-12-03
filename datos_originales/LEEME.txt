@@ -1,0 +1,4 @@
+Aqui van las 200 fotos originales (DSC00001.jpg ... DSC00200.jpg) y, si existen, las mascaras automaticas (auto_masks.zip).
+NO estaban en el paquete de traspaso (pesan cientos de MB). Estan en el dataset de Kaggle "inmycasa" de Gerardo Calderon y en su computadora.
+Solo se necesitan para REENTRENAR; para correr el servicio y presentar NO hacen falta.
+Esta carpeta esta en .gitignore: no se sube a GitHub.

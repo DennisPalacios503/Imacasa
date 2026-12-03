@@ -1,0 +1,20 @@
+{
+  "requests": 11,
+  "invalid_lines": 0,
+  "unique_image_hashes": 8,
+  "physical_pieces": null,
+  "predicted_defect_rate": 0.36363636363636365,
+  "near_threshold_rate": 0.45454545454545453,
+  "low_coverage_rate": 0.0,
+  "median_inference_ms": 62905.43,
+  "p95_inference_ms": 101978.41500000001,
+  "model_hash_counts": {
+    "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c": 11
+  },
+  "data_version_counts": {
+    "pc08-provisional-2ref-v1": 11
+  },
+  "interpretation": "Solicitudes, no piezas independientes. Tasa predicha no equivale a tasa real de defecto. Márgenes 5% y cobertura 85% son disparadores provisionales de revisión, no criterios QA.",
+  "drift_detected": null,
+  "drift_policy": "Comparar periodos de captura equivalentes; cambios persistentes de puntuación, cobertura o tasa de avisos disparan investigación humana. Sin base estable no diagnosticar drift."
+}

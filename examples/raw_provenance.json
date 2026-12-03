@@ -1,0 +1,23 @@
+{
+ "nota": "Fotos crudas sin recorte ni máscara. Sirven para la prueba de solo `file` con JPEG. Repositorio privado: son fotos de IMACASA.",
+ "archivos": [
+  {
+   "source": "PC08_140_DSC00437.jpg",
+   "example": "captura_cruda_DSC00437.jpg",
+   "sha256": "9fbd5a66c29c5da438469df2de3a305651b8f36f9dce2babcea1c213c6296716",
+   "role": "aceptada por el localizador (foto de examen del localizador)"
+  },
+  {
+   "source": "PC08_187_DSC00485.jpg",
+   "example": "captura_cruda_DSC00485.jpg",
+   "sha256": "b05db93f5194f00cb374b919b066e533268f20f13a83b924418cacf46006f09c",
+   "role": "aceptada por el localizador (foto de examen del localizador)"
+  },
+  {
+   "source": "PC08_002_DSC00500.jpg",
+   "example": "captura_cruda_rechazada_DSC00500.jpg",
+   "sha256": "dd4162ed6569fda51f2dc0ade602aa934713888748ca254cf1a9920788fc561c",
+   "role": "caso de fallo: secuencia de afilado, el localizador la rechaza con 422"
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+  "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+  "source": "PC08_v2_resultados.zip; modelo_v2.pt exportado por el usuario en Kaggle",
+  "config": {
+    "method": "PC08 local-window nearest-neighbor v0.2, inspired by PatchCore",
+    "tile": 48,
+    "stride": 24,
+    "min_coverage": 0.9,
+    "input": 224,
+    "weights": "Wide_ResNet50_2_Weights.IMAGENET1K_V1",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "aggregation": "spatial mean per layer, concatenated; Euclidean NN",
+    "reference_ids": [
+      "PC08_141",
+      "PC08_157"
+    ],
+    "threshold": null,
+    "independent_test": false,
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "python": "3.13.16",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "selection": [
+      {
+        "id": "PC08_141",
+        "file": "PC08_141_DSC00438.jpg",
+        "sha256": "a1e9bb38bbaf193bea067c1f74378265d359a7939f5ac26fb88f831b7a30062f",
+        "role": "referencia",
+        "polygon": [
+          [
+            154,
+            748
+          ],
+          [
+            1255,
+            900
+          ],
+          [
+            1250,
+            954
+          ],
+          [
+            285,
+            894
+          ],
+          [
+            191,
+            850
+          ]
+        ],
+        "evidence": "Contorno visible continuo y cara expuesta sin anomalía inequívoca a esta escala; reflejos impiden excluir defectos finos. OK aparente solo de la vista.",
+        "candidate_group": "P01",
+        "session": "PC08_identidad_no_resuelta"
+      },
+      {
+        "id": "PC08_157",
+        "file": "PC08_157_DSC00455.jpg",
+        "sha256": "0e8cb61a3a029a310e0e50fa45983b83439cf77eeb0f1b4d3ae51d594ae25b5b",
+        "role": "referencia",
+        "polygon": [
+          [
+            229,
+            686
+          ],
+          [
+            1450,
+            670
+          ],
+          [
+            1485,
+            705
+          ],
+          [
+            1430,
+            749
+          ],
+          [
+            249,
+            735
+          ]
+        ],
+        "evidence": "Hoja frontal completa con contorno continuo; no se identifica anomalía inequívoca. Reflejos intensos y otras piezas; OK aparente solo de la vista.",
+        "candidate_group": "P04",
+        "session": "PC08_identidad_no_resuelta"
+      },
+      {
+        "id": "PC08_159",
+        "file": "PC08_159_DSC00457.jpg",
+        "sha256": "727b73167f1f9296e3a5064df1761bbdbfaac7faeeb2be3180f5826294504da9",
+        "role": "exploracion",
+        "polygon": [
+          [
+            626,
+            797
+          ],
+          [
+            1225,
+            286
+          ],
+          [
+            1291,
+            294
+          ],
+          [
+            1303,
+            326
+          ],
+          [
+            747,
+            814
+          ]
+        ],
+        "evidence": "Franjas claras y rojizas sobre la hoja compatibles con reflejos; no etiquetar como rayas o grietas sin otra iluminación.",
+        "candidate_group": "P05",
+        "session": "PC08_identidad_no_resuelta"
+      },
+      {
+        "id": "PC08_162",
+        "file": "PC08_162_DSC00460.jpg",
+        "sha256": "0b449f140828675a033d3abcb8e9a5b100a63411438e308ca3da08dcbc40b297",
+        "role": "exploracion",
+        "polygon": [
+          [
+            316,
+            40
+          ],
+          [
+            530,
+            106
+          ],
+          [
+            1565,
+            947
+          ],
+          [
+            1450,
+            957
+          ],
+          [
+            1010,
+            846
+          ],
+          [
+            719,
+            666
+          ]
+        ],
+        "evidence": "Pequeña irregularidad/proyección clara en borde inferior, aproximadamente x=1000,y=835 en 1600x1200; posible rebaba o material adherido, requiere original y confirmación.",
+        "candidate_group": "P05",
+        "session": "PC08_identidad_no_resuelta"
+      },
+      {
+        "id": "PC08_164",
+        "file": "PC08_164_DSC00462.jpg",
+        "sha256": "024adb60db3eddba9c88f64cbe21b1846a3ff4910e263f2d45c9ae87327ca9f0",
+        "role": "exploracion",
+        "polygon": [
+          [
+            588,
+            182
+          ],
+          [
+            652,
+            201
+          ],
+          [
+            755,
+            1133
+          ],
+          [
+            668,
+            1110
+          ],
+          [
+            430,
+            1020
+          ],
+          [
+            291,
+            866
+          ],
+          [
+            283,
+            794
+          ]
+        ],
+        "evidence": "Manchas marrón-anaranjadas localizadas cerca de punta y borde derecho de la hoja; anomalía superficial visible. No se determina causa ni rechazo industrial.",
+        "candidate_group": "P05",
+        "session": "PC08_identidad_no_resuelta"
+      },
+      {
+        "id": "PC08_183",
+        "file": "PC08_183_DSC00481.jpg",
+        "sha256": "222be0c6e99472a3733a82901736eb678dd5e2f1b9302a4440ee43c1b03719a7",
+        "role": "exploracion",
+        "polygon": [
+          [
+            454,
+            397
+          ],
+          [
+            1080,
+            392
+          ],
+          [
+            1215,
+            700
+          ],
+          [
+            1171,
+            774
+          ],
+          [
+            1010,
+            817
+          ],
+          [
+            659,
+            830
+          ],
+          [
+            435,
+            775
+          ],
+          [
+            344,
+            677
+          ]
+        ],
+        "evidence": "Borde frontal con irregularidad fina y pequeña proyección hacia abajo; posible rebaba/fibra. Foco limitado y sombra; confirmar original.",
+        "candidate_group": "P10",
+        "session": "PC08_identidad_no_resuelta"
+      },
+      {
+        "id": "PC08_187",
+        "file": "PC08_187_DSC00485.jpg",
+        "sha256": "b05db93f5194f00cb374b919b066e533268f20f13a83b924418cacf46006f09c",
+        "role": "exploracion",
+        "polygon": [
+          [
+            575,
+            240
+          ],
+          [
+            825,
+            295
+          ],
+          [
+            1295,
+            1197
+          ],
+          [
+            825,
+            1197
+          ]
+        ],
+        "evidence": "Textura granular y bandas claras en hoja apoyada; iluminación intensa. No confundir reflejo o acabado de proceso con defecto.",
+        "candidate_group": "P11",
+        "session": "PC08_identidad_no_resuelta"
+      }
+    ],
+    "display_limits": [
+      0.47134050726890564,
+      1.3420052528381348
+    ],
+    "coverage": [
+      {
+        "id": "PC08_141",
+        "windows": 101,
+        "mask_coverage": 0.8432716631119488
+      },
+      {
+        "id": "PC08_157",
+        "windows": 56,
+        "mask_coverage": 0.7224482013474005
+      },
+      {
+        "id": "PC08_159",
+        "windows": 64,
+        "mask_coverage": 0.8843273108685055
+      },
+      {
+        "id": "PC08_162",
+        "windows": 436,
+        "mask_coverage": 0.952645914774954
+      },
+      {
+        "id": "PC08_164",
+        "windows": 374,
+        "mask_coverage": 0.9451081331686616
+      },
+      {
+        "id": "PC08_183",
+        "windows": 486,
+        "mask_coverage": 0.9692315966982102
+      },
+      {
+        "id": "PC08_187",
+        "windows": 487,
+        "mask_coverage": 0.9642266494432563
+      }
+    ]
+  },
+  "examples": "PNG con alfa que conserva dimensiones; máscara manual de superficie, no de defecto",
+  "model_version": "local-window-v0.2",
+  "data_version": "pc08-provisional-2ref-v1",
+  "policy_sha256": "b3f41124911df333545db11945832ca07bb67be23feb460b579255794da845a2"
+}

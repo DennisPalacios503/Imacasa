@@ -1,0 +1,107 @@
+[
+  {
+    "id": "PC08_159",
+    "source": "PC08_159_DSC00457.jpg",
+    "source_sha256": "727b73167f1f9296e3a5064df1761bbdbfaac7faeeb2be3180f5826294504da9",
+    "example": "PC08_159.png",
+    "example_sha256": "a73985253c1e8c0190751bfb69b5fb685233f5c96cbf346c9d486b7fd38151a8",
+    "polygon": [
+      [
+        626,
+        797
+      ],
+      [
+        1225,
+        286
+      ],
+      [
+        1291,
+        294
+      ],
+      [
+        1303,
+        326
+      ],
+      [
+        747,
+        814
+      ]
+    ],
+    "mask": "superficie manual, NO defecto",
+    "resized": false
+  },
+  {
+    "id": "PC08_162",
+    "source": "PC08_162_DSC00460.jpg",
+    "source_sha256": "0b449f140828675a033d3abcb8e9a5b100a63411438e308ca3da08dcbc40b297",
+    "example": "PC08_162.png",
+    "example_sha256": "94519ff105719b899ab5ae223a0e3c4881a764b2b80e5a0a4a3c3729076451e6",
+    "polygon": [
+      [
+        316,
+        40
+      ],
+      [
+        530,
+        106
+      ],
+      [
+        1565,
+        947
+      ],
+      [
+        1450,
+        957
+      ],
+      [
+        1010,
+        846
+      ],
+      [
+        719,
+        666
+      ]
+    ],
+    "mask": "superficie manual, NO defecto",
+    "resized": false
+  },
+  {
+    "id": "PC08_164",
+    "source": "PC08_164_DSC00462.jpg",
+    "source_sha256": "024adb60db3eddba9c88f64cbe21b1846a3ff4910e263f2d45c9ae87327ca9f0",
+    "example": "PC08_164.png",
+    "example_sha256": "085d97d1b88432ad62522549318726ecc934f3e836e08eff87d3728acb1a3c4d",
+    "polygon": [
+      [
+        588,
+        182
+      ],
+      [
+        652,
+        201
+      ],
+      [
+        755,
+        1133
+      ],
+      [
+        668,
+        1110
+      ],
+      [
+        430,
+        1020
+      ],
+      [
+        291,
+        866
+      ],
+      [
+        283,
+        794
+      ]
+    ],
+    "mask": "superficie manual, NO defecto",
+    "resized": false
+  }
+]

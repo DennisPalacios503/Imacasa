@@ -1,0 +1,23 @@
+{
+  "what": "Reproducción de la inestabilidad de PC08_164 ante brillo, con el motor real, torch 2.7.0 CPU (sandbox de revisión, 2026-12-01)",
+  "threshold_unchanged": 1.2827057838439941,
+  "weights_unchanged": true,
+  "results": [
+    {
+      "file": "examples/PC08_164.png",
+      "score_p95": 1.2626892507076262,
+      "verdict": "OK",
+      "documented_kaggle_t4": 1.2626874446868896,
+      "abs_diff": 1.8e-06
+    },
+    {
+      "file": "examples/PC08_164_brillo_0_8.png",
+      "score_p95": 1.3370162546634672,
+      "verdict": "DEFECTO",
+      "documented_kaggle_t4": 1.3370155096054077,
+      "abs_diff": 7.5e-07
+    }
+  ],
+  "reading": "La misma superficie cambia de OK a DEFECTO solo por multiplicar el brillo por 0.8. El margen de 164 al umbral es 1.6%. Falla de robustez; no es un defecto confirmado.",
+  "scope": "Una pieza, una perturbación. No es una métrica. Latencia de este sandbox (2 vCPU) no es representativa."
+}

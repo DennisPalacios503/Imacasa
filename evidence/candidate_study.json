@@ -1,0 +1,164 @@
+{
+  "hypothesis": "Estudio acotado: distancia euclídea frente a vectores normalizados L2.\n\nHipótesis: quitar magnitud del vector puede reducir cambios de iluminación, pero\ntambién puede borrar señal útil. No promueve modelos ni usa etiquetas inventadas.\nSe examina brillo en referencias y en el caso fallido conocido PC08_164;\nno se presenta como comparación exhaustiva ni prueba independiente.\n",
+  "runtime": {
+    "device": "cpu",
+    "torch": "2.7.0+cpu",
+    "gpu": null,
+    "threads": 4,
+    "reference_images": 2,
+    "reference_windows": 157,
+    "feature_dimensions": 1536,
+    "memory_format": "channels_last"
+  },
+  "source_model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+  "raw_threshold": 1.2827057838439941,
+  "normalized_threshold": 0.3402896523475647,
+  "rows": [
+    {
+      "id": "PC08_141",
+      "brightness": 0.8,
+      "control": true,
+      "raw_p95": 1.24689781665802,
+      "normalized_p95": 0.33067402243614197,
+      "seconds": 15.70727190002799,
+      "raw_verdict": "OK",
+      "normalized_verdict": "OK"
+    },
+    {
+      "id": "PC08_141",
+      "brightness": 1.0,
+      "control": true,
+      "raw_p95": 1.137834072113037,
+      "normalized_p95": 0.29834023118019104,
+      "seconds": 0.0033790000015869737,
+      "raw_verdict": "OK",
+      "normalized_verdict": "OK"
+    },
+    {
+      "id": "PC08_141",
+      "brightness": 1.2,
+      "control": true,
+      "raw_p95": 1.2827057838439941,
+      "normalized_p95": 0.3402896523475647,
+      "seconds": 14.400827500037849,
+      "raw_verdict": "OK",
+      "normalized_verdict": "OK"
+    },
+    {
+      "id": "PC08_157",
+      "brightness": 0.8,
+      "control": true,
+      "raw_p95": 1.123455286026001,
+      "normalized_p95": 0.29325995594263077,
+      "seconds": 8.027243999997154,
+      "raw_verdict": "OK",
+      "normalized_verdict": "OK"
+    },
+    {
+      "id": "PC08_157",
+      "brightness": 1.0,
+      "control": true,
+      "raw_p95": 1.0733959376811981,
+      "normalized_p95": 0.2790371775627136,
+      "seconds": 0.004828299977816641,
+      "raw_verdict": "OK",
+      "normalized_verdict": "OK"
+    },
+    {
+      "id": "PC08_157",
+      "brightness": 1.2,
+      "control": true,
+      "raw_p95": 1.077666014432907,
+      "normalized_p95": 0.28119539469480515,
+      "seconds": 7.855887399986386,
+      "raw_verdict": "OK",
+      "normalized_verdict": "OK"
+    },
+    {
+      "id": "PC08_159",
+      "brightness": 1.0,
+      "control": false,
+      "raw_p95": 1.0651946485042572,
+      "normalized_p95": 0.27947051674127577,
+      "seconds": 8.864047100069001,
+      "raw_verdict": "OK",
+      "normalized_verdict": "OK"
+    },
+    {
+      "id": "PC08_162",
+      "brightness": 1.0,
+      "control": false,
+      "raw_p95": 1.337047278881073,
+      "normalized_p95": 0.3458600640296936,
+      "seconds": 60.27052779996302,
+      "raw_verdict": "DEFECTO",
+      "normalized_verdict": "DEFECTO"
+    },
+    {
+      "id": "PC08_164",
+      "brightness": 0.8,
+      "control": false,
+      "raw_p95": 1.3370159864425657,
+      "normalized_p95": 0.35864937305450434,
+      "seconds": 52.33363700006157,
+      "raw_verdict": "DEFECTO",
+      "normalized_verdict": "DEFECTO"
+    },
+    {
+      "id": "PC08_164",
+      "brightness": 1.0,
+      "control": false,
+      "raw_p95": 1.2626876711845396,
+      "normalized_p95": 0.3354066088795662,
+      "seconds": 53.9650567000499,
+      "raw_verdict": "OK",
+      "normalized_verdict": "OK"
+    },
+    {
+      "id": "PC08_164",
+      "brightness": 1.2,
+      "control": false,
+      "raw_p95": 1.2729779541492452,
+      "normalized_p95": 0.3353551954030988,
+      "seconds": 54.10543000011239,
+      "raw_verdict": "OK",
+      "normalized_verdict": "OK"
+    },
+    {
+      "id": "PC08_183",
+      "brightness": 1.0,
+      "control": false,
+      "raw_p95": 0.8369434475898743,
+      "normalized_p95": 0.2232901155948639,
+      "seconds": 68.86970559996553,
+      "raw_verdict": "OK",
+      "normalized_verdict": "OK"
+    },
+    {
+      "id": "PC08_187",
+      "brightness": 1.0,
+      "control": false,
+      "raw_p95": 1.3702268838882445,
+      "normalized_p95": 0.3604259520769119,
+      "seconds": 71.10865130007733,
+      "raw_verdict": "DEFECTO",
+      "normalized_verdict": "DEFECTO"
+    }
+  ],
+  "known_case_brightness_verdicts": {
+    "raw": [
+      "DEFECTO",
+      "OK",
+      "OK"
+    ],
+    "normalized": [
+      "DEFECTO",
+      "OK",
+      "OK"
+    ]
+  },
+  "promoted": false,
+  "decision": "Conservar versión trazable. Sin etiquetas independientes no se puede concluir superioridad industrial.",
+  "independent_test": false,
+  "industrial_accuracy": null
+}

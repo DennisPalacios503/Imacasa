@@ -1,0 +1,18 @@
+{
+  "version": "controlled-background-v0.1",
+  "scenario": "Una hoja completa, sin manos ni mango, sobre fondo mate uniforme y contrastante; cámara fija. Perfil experimental, no calibrado en planta.",
+  "border_fraction": 0.025,
+  "background_tolerance_lab": 18.0,
+  "minimum_uniform_border_fraction": 0.95,
+  "foreground_distance_lab": 26.0,
+  "minimum_area_fraction": 0.01,
+  "maximum_area_fraction": 0.50,
+  "secondary_object_fraction": 0.001,
+  "minimum_aspect_ratio": 3.0,
+  "maximum_aspect_ratio": 25.0,
+  "minimum_solidity": 0.65,
+  "minimum_short_side_pixels": 48,
+  "minimum_windows": 8,
+  "minimum_coverage": 0.65,
+  "maximum_clipped_fraction": 0.15
+}

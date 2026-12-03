@@ -1,0 +1,4 @@
+-c constraints-common.txt
+httpx==0.28.1
+pytest==8.3.5
+ruff==0.11.9

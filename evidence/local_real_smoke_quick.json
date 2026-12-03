@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "team": "Equipo PC08",
+    "station": "PC08",
+    "version": "0.1.0",
+    "mode": "a",
+    "model": "WideResNet50-2 + ventanas y vecino m\u00e1s cercano, variante experimental",
+    "model_version": "local-window-v0.2",
+    "data_version": "pc08-provisional-2ref-v1",
+    "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+    "threshold": 1.2827057838439941,
+    "timestamp": "2026-11-28T22:35:11.187324+00:00",
+    "confidence_kind": "indice_de_separacion_no_calibrado",
+    "industrial_validation": false,
+    "input": "Superficie de hoja: pol\u00edgono opcional, PNG con alfa, o foto ya recortada. Sin detecci\u00f3n autom\u00e1tica de pieza.",
+    "other_stations": {
+      "PC10": "solo dise\u00f1o",
+      "PC12": "solo dise\u00f1o"
+    }
+  },
+  "results": [
+    {
+      "id": "PC08_159",
+      "kaggle_p95": 1.0651925802230835,
+      "verdict": "OK",
+      "confidence": 0.577987058192607,
+      "mode": "a",
+      "image_size": [
+        1600,
+        1200
+      ],
+      "inference_ms": 10307.77,
+      "anomaly_score": 1.0651946485042572,
+      "threshold": 1.2827057838439941,
+      "windows": 64,
+      "region_coverage": 0.8843273108685055,
+      "request_id": "291dc46333c548cc8d2e301f6f476833",
+      "model_version": "local-window-v0.2",
+      "data_version": "pc08-provisional-2ref-v1",
+      "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+      "confidence_kind": "indice_de_separacion_no_calibrado",
+      "industrial_validation": false,
+      "region_source": "alpha",
+      "region_polygon": null,
+      "image_sha256": "a73985253c1e8c0190751bfb69b5fb685233f5c96cbf346c9d486b7fd38151a8"
+    }
+  ]
+}

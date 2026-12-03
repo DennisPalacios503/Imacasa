@@ -1,0 +1,14 @@
+{
+  "example": "PC08_164_brillo_0_8.png",
+  "example_sha256": "8f7e991ce0cc034ae3105b3565bceecb209e5deddd4ff2872f46a7355ab744d0",
+  "source_example": "PC08_164.png",
+  "source_sha256": "085d97d1b88432ad62522549318726ecc934f3e836e08eff87d3728acb1a3c4d",
+  "operation": "ImageEnhance.Brightness(RGB).enhance(0.8) sobre PC08_164.png; canal alfa sin cambios",
+  "purpose": "Hacer reproducible en la API/UI la inestabilidad ante brillo de PC08_164 que ya estaba registrada en evidence/kaggle_v2_resultados.json",
+  "documented_scores": {
+    "brightness_1.0": 1.2626874446868896,
+    "brightness_0.8": 1.3370155096054077,
+    "source": "evidence/kaggle_v2_resultados.json (Kaggle T4)"
+  },
+  "not": "No es una nueva fotografía, no es un defecto confirmado y no cambia modelo, umbral ni máscara."
+}

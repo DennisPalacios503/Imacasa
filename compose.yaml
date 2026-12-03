@@ -1,0 +1,16 @@
+services:
+  pc08:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      API_USER: ${API_USER:?Definir API_USER en .env}
+      API_PASSWORD: ${API_PASSWORD:?Definir API_PASSWORD en .env}
+      TORCH_THREADS: ${TORCH_THREADS:-4}
+      DEVICE: cpu
+    volumes:
+      - ./models:/app/models:ro
+      - pc08-logs:/app/logs
+    restart: unless-stopped
+volumes:
+  pc08-logs:

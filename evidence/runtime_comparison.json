@@ -1,0 +1,78 @@
+{
+  "runtime": {
+    "device": "cpu",
+    "torch": "2.7.0+cpu",
+    "gpu": null,
+    "threads": 4,
+    "reference_images": 2,
+    "reference_windows": 157,
+    "feature_dimensions": 1536,
+    "memory_format": "channels_last"
+  },
+  "sample": "PC08_159",
+  "rows": [
+    {
+      "layout": "legacy",
+      "warmup": true,
+      "seconds": 9.640546299982816,
+      "score": 1.0651946485042572,
+      "verdict": "OK"
+    },
+    {
+      "layout": "channels_last",
+      "warmup": true,
+      "seconds": 9.316391699947417,
+      "score": 1.0651946485042572,
+      "verdict": "OK"
+    },
+    {
+      "layout": "channels_last",
+      "warmup": false,
+      "seconds": 8.569757499964908,
+      "score": 1.0651946485042572,
+      "verdict": "OK"
+    },
+    {
+      "layout": "legacy",
+      "warmup": false,
+      "seconds": 8.637709500035271,
+      "score": 1.0651946485042572,
+      "verdict": "OK"
+    },
+    {
+      "layout": "legacy",
+      "warmup": false,
+      "seconds": 9.002649200032465,
+      "score": 1.0651946485042572,
+      "verdict": "OK"
+    },
+    {
+      "layout": "channels_last",
+      "warmup": false,
+      "seconds": 8.575197399943136,
+      "score": 1.0651946485042572,
+      "verdict": "OK"
+    },
+    {
+      "layout": "channels_last",
+      "warmup": false,
+      "seconds": 8.917774200090207,
+      "score": 1.0651946485042572,
+      "verdict": "OK"
+    },
+    {
+      "layout": "legacy",
+      "warmup": false,
+      "seconds": 8.910308500053361,
+      "score": 1.0651946485042572,
+      "verdict": "OK"
+    }
+  ],
+  "median_seconds": {
+    "legacy": 8.910308500053361,
+    "channels_last": 8.575197399943136
+  },
+  "relative_reduction": 0.03760937122527441,
+  "max_score_difference": 0.0,
+  "scope": "Un equipo y una imagen; no extrapolar a planta, GPU u otras im\u00e1genes."
+}

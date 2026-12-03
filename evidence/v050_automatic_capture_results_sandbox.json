@@ -1,0 +1,339 @@
+{
+  "profile": {
+    "version": "controlled-background-v0.1",
+    "scenario": "Una hoja completa, sin manos ni mango, sobre fondo mate uniforme y contrastante; cámara fija. Perfil experimental, no calibrado en planta.",
+    "border_fraction": 0.025,
+    "background_tolerance_lab": 18.0,
+    "minimum_uniform_border_fraction": 0.95,
+    "foreground_distance_lab": 26.0,
+    "minimum_area_fraction": 0.01,
+    "maximum_area_fraction": 0.5,
+    "secondary_object_fraction": 0.001,
+    "minimum_aspect_ratio": 3.0,
+    "maximum_aspect_ratio": 25.0,
+    "minimum_solidity": 0.65,
+    "minimum_short_side_pixels": 48,
+    "minimum_windows": 8,
+    "minimum_coverage": 0.65,
+    "maximum_clipped_fraction": 0.15
+  },
+  "profile_sha256": "8d208a44eea11910466b4c435cfe094b1d70cbfe5ff35fa8728d195d053bf85e",
+  "metadata": {
+    "team": "Equipo PC08",
+    "station": "PC08",
+    "version": "0.5.0",
+    "mode": "a",
+    "model": "WideResNet50-2 + ventanas y vecino más cercano, variante experimental",
+    "model_version": "local-window-v0.2",
+    "data_version": "pc08-provisional-2ref-v1",
+    "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+    "threshold": 1.2827057838439941,
+    "policy_sha256": "b3f41124911df333545db11945832ca07bb67be23feb460b579255794da845a2",
+    "runtime": {
+      "device": "cpu",
+      "torch": "2.7.0+cu126",
+      "gpu": null,
+      "threads": 4,
+      "reference_images": 2,
+      "reference_windows": 157,
+      "feature_dimensions": 1536,
+      "memory_format": "channels_last"
+    },
+    "timestamp": "2026-12-02T05:03:28.150303+00:00",
+    "confidence_kind": "indice_de_separacion_no_calibrado",
+    "industrial_validation": false,
+    "fitting": {
+      "kind": "banco no paramétrico de características",
+      "extractor": "ImageNet congelado; sin actualización de pesos",
+      "references": [
+        "PC08_141",
+        "PC08_157"
+      ],
+      "independent_validation": false
+    },
+    "input": "RGB en fondo controlado: localización automática; polígono manual o PNG con alfa: superficie suministrada.",
+    "localization_profile": {
+      "version": "controlled-background-v0.1",
+      "scenario": "Una hoja completa, sin manos ni mango, sobre fondo mate uniforme y contrastante; cámara fija. Perfil experimental, no calibrado en planta.",
+      "border_fraction": 0.025,
+      "background_tolerance_lab": 18.0,
+      "minimum_uniform_border_fraction": 0.95,
+      "foreground_distance_lab": 26.0,
+      "minimum_area_fraction": 0.01,
+      "maximum_area_fraction": 0.5,
+      "secondary_object_fraction": 0.001,
+      "minimum_aspect_ratio": 3.0,
+      "maximum_aspect_ratio": 25.0,
+      "minimum_solidity": 0.65,
+      "minimum_short_side_pixels": 48,
+      "minimum_windows": 8,
+      "minimum_coverage": 0.65,
+      "maximum_clipped_fraction": 0.15
+    },
+    "localization_profile_sha256": "8d208a44eea11910466b4c435cfe094b1d70cbfe5ff35fa8728d195d053bf85e",
+    "other_stations": {
+      "PC10": "solo diseño",
+      "PC12": "solo diseño"
+    }
+  },
+  "compositions": [
+    {
+      "id": "PC08_159",
+      "synthetic_background": true,
+      "status": 200,
+      "elapsed_ms": 6338.171289999991,
+      "response": {
+        "verdict": "OK",
+        "confidence": 0.5779867326655617,
+        "mode": "a",
+        "image_size": [
+          1600,
+          1200
+        ],
+        "inference_ms": 6332.57,
+        "anomaly_score": 1.0651956379413603,
+        "threshold": 1.2827057838439941,
+        "windows": 64,
+        "region_coverage": 0.8843273108685055,
+        "request_id": "c9c458562fe74e6eac4ba47af2bb851a",
+        "model_version": "local-window-v0.2",
+        "data_version": "pc08-provisional-2ref-v1",
+        "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+        "confidence_kind": "indice_de_separacion_no_calibrado",
+        "industrial_validation": false,
+        "region_source": "automatic_controlled",
+        "image_sha256": "728875cbdb6b0b1ac6569e2fe2d2515d67c9be013fada6cb9011b2ab13084827",
+        "policy_sha256": "b3f41124911df333545db11945832ca07bb67be23feb460b579255794da845a2",
+        "review_reasons": [
+          "Referencias y umbral sin validación industrial: revisión humana requerida.",
+          "Localización geométrica experimental; no verifica identidad semántica. Umbral heredado de regiones manuales, pendiente de calibración en capturas reales."
+        ],
+        "localization": {
+          "method": "controlled-background-v0.1",
+          "profile_sha256": "8d208a44eea11910466b4c435cfe094b1d70cbfe5ff35fa8728d195d053bf85e",
+          "bbox": [
+            626,
+            286,
+            678,
+            529
+          ],
+          "polygon": [
+            [
+              1291,
+              294
+            ],
+            [
+              1221,
+              289
+            ],
+            [
+              626,
+              797
+            ],
+            [
+              747,
+              814
+            ],
+            [
+              1303,
+              325
+            ]
+          ],
+          "area_fraction": 0.035255729166666666,
+          "aspect_ratio": 9.049178794080502,
+          "solidity": 0.9901287109692483,
+          "border_uniformity": 1.0,
+          "clipped_fraction": 0.0,
+          "windows": 64,
+          "coverage": 0.8843273108685055,
+          "semantic_identity_verified": false,
+          "threshold_recalibrated_for_auto": false,
+          "meaning": "Superficie candidata de pieza; no localización de defectos."
+        },
+        "application_version": "0.5.0"
+      },
+      "difference_from_manual_score": 9.894371031382576e-07,
+      "construction_mask_iou": 1.0
+    },
+    {
+      "id": "PC08_162",
+      "synthetic_background": true,
+      "status": 200,
+      "elapsed_ms": 38707.44152699996,
+      "response": {
+        "verdict": "DEFECTO",
+        "confidence": 0.5207398125431102,
+        "mode": "a",
+        "image_size": [
+          1600,
+          1200
+        ],
+        "inference_ms": 38701.4,
+        "anomaly_score": 1.3370469212532043,
+        "threshold": 1.2827057838439941,
+        "windows": 436,
+        "region_coverage": 0.952645914774954,
+        "request_id": "5ae742eff73a4d8aad0d33616c0137b7",
+        "model_version": "local-window-v0.2",
+        "data_version": "pc08-provisional-2ref-v1",
+        "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+        "confidence_kind": "indice_de_separacion_no_calibrado",
+        "industrial_validation": false,
+        "region_source": "automatic_controlled",
+        "image_sha256": "fa48908f67f8338a6ae6246761908619a58d84c09c995746dbd7991045e8dbae",
+        "policy_sha256": "b3f41124911df333545db11945832ca07bb67be23feb460b579255794da845a2",
+        "review_reasons": [
+          "Referencias y umbral sin validación industrial: revisión humana requerida.",
+          "Localización geométrica experimental; no verifica identidad semántica. Umbral heredado de regiones manuales, pendiente de calibración en capturas reales.",
+          "Puntuación próxima al umbral (margen relativo menor de 5%, criterio operativo provisional)."
+        ],
+        "localization": {
+          "method": "controlled-background-v0.1",
+          "profile_sha256": "8d208a44eea11910466b4c435cfe094b1d70cbfe5ff35fa8728d195d053bf85e",
+          "bbox": [
+            316,
+            40,
+            1250,
+            918
+          ],
+          "polygon": [
+            [
+              316,
+              40
+            ],
+            [
+              719,
+              666
+            ],
+            [
+              1010,
+              846
+            ],
+            [
+              1450,
+              957
+            ],
+            [
+              1565,
+              947
+            ],
+            [
+              530,
+              106
+            ]
+          ],
+          "area_fraction": 0.16081197916666667,
+          "aspect_ratio": 4.8817018700191195,
+          "solidity": 0.9957387605964115,
+          "border_uniformity": 1.0,
+          "clipped_fraction": 0.0,
+          "windows": 436,
+          "coverage": 0.952645914774954,
+          "semantic_identity_verified": false,
+          "threshold_recalibrated_for_auto": false,
+          "meaning": "Superficie candidata de pieza; no localización de defectos."
+        },
+        "application_version": "0.5.0"
+      },
+      "difference_from_manual_score": 3.5762786865234375e-07,
+      "construction_mask_iou": 1.0
+    },
+    {
+      "id": "PC08_164",
+      "synthetic_background": true,
+      "status": 422,
+      "elapsed_ms": 95.04705399996283,
+      "response": {
+        "detail": {
+          "code": "CAPTURE_NOT_INSPECTABLE",
+          "inspected": false,
+          "reason": "La forma no corresponde a una hoja alargada bajo este perfil. Revisá perspectiva, oclusiones y orientación de captura."
+        }
+      }
+    }
+  ],
+  "uncontrolled_original_photos": [
+    {
+      "id": "PC08_141",
+      "status": 422,
+      "response": {
+        "detail": {
+          "code": "CAPTURE_NOT_INSPECTABLE",
+          "inspected": false,
+          "reason": "Fondo no uniforme o pieza demasiado cerca del borde. Usá una superficie mate contrastante y dejá margen alrededor de la hoja."
+        }
+      }
+    },
+    {
+      "id": "PC08_157",
+      "status": 422,
+      "response": {
+        "detail": {
+          "code": "CAPTURE_NOT_INSPECTABLE",
+          "inspected": false,
+          "reason": "Fondo no uniforme o pieza demasiado cerca del borde. Usá una superficie mate contrastante y dejá margen alrededor de la hoja."
+        }
+      }
+    },
+    {
+      "id": "PC08_159",
+      "status": 422,
+      "response": {
+        "detail": {
+          "code": "CAPTURE_NOT_INSPECTABLE",
+          "inspected": false,
+          "reason": "Fondo no uniforme o pieza demasiado cerca del borde. Usá una superficie mate contrastante y dejá margen alrededor de la hoja."
+        }
+      }
+    },
+    {
+      "id": "PC08_162",
+      "status": 422,
+      "response": {
+        "detail": {
+          "code": "CAPTURE_NOT_INSPECTABLE",
+          "inspected": false,
+          "reason": "Fondo no uniforme o pieza demasiado cerca del borde. Usá una superficie mate contrastante y dejá margen alrededor de la hoja."
+        }
+      }
+    },
+    {
+      "id": "PC08_164",
+      "status": 422,
+      "response": {
+        "detail": {
+          "code": "CAPTURE_NOT_INSPECTABLE",
+          "inspected": false,
+          "reason": "Fondo no uniforme o pieza demasiado cerca del borde. Usá una superficie mate contrastante y dejá margen alrededor de la hoja."
+        }
+      }
+    },
+    {
+      "id": "PC08_183",
+      "status": 422,
+      "response": {
+        "detail": {
+          "code": "CAPTURE_NOT_INSPECTABLE",
+          "inspected": false,
+          "reason": "Fondo no uniforme o pieza demasiado cerca del borde. Usá una superficie mate contrastante y dejá margen alrededor de la hoja."
+        }
+      }
+    },
+    {
+      "id": "PC08_187",
+      "status": 422,
+      "response": {
+        "detail": {
+          "code": "CAPTURE_NOT_INSPECTABLE",
+          "inspected": false,
+          "reason": "Fondo no uniforme o pieza demasiado cerca del borde. Usá una superficie mate contrastante y dejá margen alrededor de la hoja."
+        }
+      }
+    }
+  ],
+  "real_controlled_station_photos": 0,
+  "scope": "Integración y geometría verificadas con composiciones; no evaluación de identidad semántica ni validación de planta.",
+  "industrial_validation": false,
+  "model_weights_changed": false,
+  "threshold_changed": false
+}

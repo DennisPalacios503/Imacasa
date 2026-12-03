@@ -1,0 +1,23 @@
+{
+  "model_sha256": "450a5bd6fb2ed7472a22060d15d450ad02b33c42789dde255a3a8cc23ad6c1fb",
+  "runtime": {
+    "device": "cpu",
+    "torch": "2.7.0+cpu",
+    "gpu": null,
+    "threads": 4,
+    "reference_images": 2,
+    "reference_windows": 157,
+    "feature_dimensions": 1536,
+    "memory_format": "channels_last"
+  },
+  "seconds": 9.676564300083555,
+  "prediction": {
+    "verdict": "OK",
+    "confidence": 0.5779873273597774,
+    "anomaly_score": 1.065194523334503,
+    "threshold": 1.282706618309021,
+    "windows": 64,
+    "region_coverage": 0.8843273108685055
+  },
+  "passed": true
+}

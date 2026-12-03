@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "application_version": "0.5.0",
+  "api_contract_tests": "34 passed in v0.4; backend unchanged in v0.5 UI/operation release",
+  "ruff": "passed in v0.5",
+  "javascript_syntax": "node --check passed in v0.5",
+  "real_inference": {
+    "images": 5,
+    "max_score_difference_from_kaggle": 2.0682811736616458e-06
+  },
+  "fit": {
+    "executed": true,
+    "reference_images": 2,
+    "windows": 157,
+    "threshold": 1.282706618309021,
+    "weights_updated": false
+  },
+  "operation_v05": "Automatic-only operator UI; manual region APIs retained only for technical debugging. Predict request disables window-evidence payload; inference algorithm and threshold unchanged.",
+  "automatic_localization": "Two RGB compositions accepted and processed by the real model; scores identical to manual masks. One composition rejected; seven uncontrolled original photos rejected. No real controlled-station captures available.",
+  "docker": "User executed Docker compose v0.4 successfully on 2026-11-30. Rebuild required to run v0.5.",
+  "industrial_validation": false,
+  "classification_scope": "Mode A; object localization is not defect localization.",
+  "performance": "CPU latency remains hardware-dependent and is not represented as plant-cycle performance. GPU benchmark remains pending."
+}

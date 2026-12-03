@@ -1,0 +1,151 @@
+{
+  "metadata": {
+    "team": "Equipo PC08",
+    "station": "PC08",
+    "version": "0.5.0",
+    "mode": "a",
+    "model": "WideResNet50-2 + ventanas y vecino m\u00e1s cercano, variante experimental",
+    "model_version": "local-window-v0.2",
+    "data_version": "pc08-provisional-2ref-v1",
+    "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+    "threshold": 1.2827057838439941,
+    "policy_sha256": "b3f41124911df333545db11945832ca07bb67be23feb460b579255794da845a2",
+    "runtime": {
+      "device": "cpu",
+      "torch": "2.7.0+cu126",
+      "gpu": null,
+      "threads": 4,
+      "reference_images": 2,
+      "reference_windows": 157,
+      "feature_dimensions": 1536,
+      "memory_format": "channels_last"
+    },
+    "timestamp": "2026-12-02T05:01:12.982084+00:00",
+    "confidence_kind": "indice_de_separacion_no_calibrado",
+    "industrial_validation": false,
+    "fitting": {
+      "kind": "banco no param\u00e9trico de caracter\u00edsticas",
+      "extractor": "ImageNet congelado; sin actualizaci\u00f3n de pesos",
+      "references": [
+        "PC08_141",
+        "PC08_157"
+      ],
+      "independent_validation": false
+    },
+    "input": "RGB en fondo controlado: localizaci\u00f3n autom\u00e1tica; pol\u00edgono manual o PNG con alfa: superficie suministrada.",
+    "localization_profile": {
+      "version": "controlled-background-v0.1",
+      "scenario": "Una hoja completa, sin manos ni mango, sobre fondo mate uniforme y contrastante; c\u00e1mara fija. Perfil experimental, no calibrado en planta.",
+      "border_fraction": 0.025,
+      "background_tolerance_lab": 18.0,
+      "minimum_uniform_border_fraction": 0.95,
+      "foreground_distance_lab": 26.0,
+      "minimum_area_fraction": 0.01,
+      "maximum_area_fraction": 0.5,
+      "secondary_object_fraction": 0.001,
+      "minimum_aspect_ratio": 3.0,
+      "maximum_aspect_ratio": 25.0,
+      "minimum_solidity": 0.65,
+      "minimum_short_side_pixels": 48,
+      "minimum_windows": 8,
+      "minimum_coverage": 0.65,
+      "maximum_clipped_fraction": 0.15
+    },
+    "localization_profile_sha256": "8d208a44eea11910466b4c435cfe094b1d70cbfe5ff35fa8728d195d053bf85e",
+    "other_stations": {
+      "PC10": "solo dise\u00f1o",
+      "PC12": "solo dise\u00f1o"
+    }
+  },
+  "results": [
+    {
+      "id": "PC08_159",
+      "kaggle_p95": 1.0651925802230835,
+      "verdict": "OK",
+      "confidence": 0.5779867326655617,
+      "mode": "a",
+      "image_size": [
+        1600,
+        1200
+      ],
+      "inference_ms": 6423.14,
+      "anomaly_score": 1.0651956379413603,
+      "threshold": 1.2827057838439941,
+      "windows": 64,
+      "region_coverage": 0.8843273108685055,
+      "request_id": "a2e88f6eaac445fbba21a71d55b5bab0",
+      "model_version": "local-window-v0.2",
+      "data_version": "pc08-provisional-2ref-v1",
+      "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+      "confidence_kind": "indice_de_separacion_no_calibrado",
+      "industrial_validation": false,
+      "region_source": "alpha",
+      "image_sha256": "a73985253c1e8c0190751bfb69b5fb685233f5c96cbf346c9d486b7fd38151a8",
+      "policy_sha256": "b3f41124911df333545db11945832ca07bb67be23feb460b579255794da845a2",
+      "review_reasons": [
+        "Referencias y umbral sin validaci\u00f3n industrial: revisi\u00f3n humana requerida."
+      ],
+      "application_version": "0.5.0"
+    },
+    {
+      "id": "PC08_162",
+      "kaggle_p95": 1.3370460271835327,
+      "verdict": "DEFECTO",
+      "confidence": 0.5207398125431102,
+      "mode": "a",
+      "image_size": [
+        1600,
+        1200
+      ],
+      "inference_ms": 39617.18,
+      "anomaly_score": 1.3370469212532043,
+      "threshold": 1.2827057838439941,
+      "windows": 436,
+      "region_coverage": 0.952645914774954,
+      "request_id": "b66d280e433c4b3ca4df6f529250237b",
+      "model_version": "local-window-v0.2",
+      "data_version": "pc08-provisional-2ref-v1",
+      "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+      "confidence_kind": "indice_de_separacion_no_calibrado",
+      "industrial_validation": false,
+      "region_source": "alpha",
+      "image_sha256": "94519ff105719b899ab5ae223a0e3c4881a764b2b80e5a0a4a3c3729076451e6",
+      "policy_sha256": "b3f41124911df333545db11945832ca07bb67be23feb460b579255794da845a2",
+      "review_reasons": [
+        "Referencias y umbral sin validaci\u00f3n industrial: revisi\u00f3n humana requerida.",
+        "Puntuaci\u00f3n pr\u00f3xima al umbral (margen relativo menor de 5%, criterio operativo provisional)."
+      ],
+      "application_version": "0.5.0"
+    },
+    {
+      "id": "PC08_164",
+      "kaggle_p95": 1.2626874446868896,
+      "verdict": "OK",
+      "confidence": 0.5077419016574575,
+      "mode": "a",
+      "image_size": [
+        1200,
+        1600
+      ],
+      "inference_ms": 34087.77,
+      "anomaly_score": 1.2626892507076262,
+      "threshold": 1.2827057838439941,
+      "windows": 374,
+      "region_coverage": 0.9451081331686616,
+      "request_id": "228eb3c0d6ba4b7a9674028c673dd0cd",
+      "model_version": "local-window-v0.2",
+      "data_version": "pc08-provisional-2ref-v1",
+      "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+      "confidence_kind": "indice_de_separacion_no_calibrado",
+      "industrial_validation": false,
+      "region_source": "alpha",
+      "image_sha256": "085d97d1b88432ad62522549318726ecc934f3e836e08eff87d3728acb1a3c4d",
+      "policy_sha256": "b3f41124911df333545db11945832ca07bb67be23feb460b579255794da845a2",
+      "review_reasons": [
+        "Referencias y umbral sin validaci\u00f3n industrial: revisi\u00f3n humana requerida.",
+        "Puntuaci\u00f3n pr\u00f3xima al umbral (margen relativo menor de 5%, criterio operativo provisional)."
+      ],
+      "application_version": "0.5.0"
+    }
+  ]
+}
