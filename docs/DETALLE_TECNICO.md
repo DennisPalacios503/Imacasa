@@ -55,7 +55,7 @@ Las ventanas excluyen algunos bordes y no permiten evaluar rebabas, torsión ni 
 
 ## Prueba del profesor
 
-Con el contenedor en marcha, ejecutar `ngrok http 8000`. El túnel no está creado ni publicado por este paquete. Mantener la terminal activa y comprobar su URL HTTPS desde otro dispositivo. El dominio puede cambiar: colocar el vigente y las credenciales de demostración en la portada de la entrega privada.
+Con el contenedor en marcha, ejecutar `ngrok http 8000`. El túnel lo levanta el equipo en su computadora y se probó el 2026-12-04 desde otra red (las cuatro llamadas dieron lo esperado). Mantener la terminal activa y comprobar su URL HTTPS desde otro dispositivo. El dominio puede cambiar: colocar el vigente y las credenciales de demostración en la portada de la entrega privada.
 
 En PowerShell usar `curl.exe`:
 
@@ -155,7 +155,7 @@ El motor usa `channels_last` para las convoluciones, manteniendo pesos, tamaño 
 
 ## Entrega y responsabilidades
 
-Dockerfile, Compose y workflow se conservan como base para que el equipo los implemente y compruebe. No se han ejecutado aquí Docker, GitHub Actions, túnel público ni GPU local. El README no sustituye el informe final exigido por la rúbrica.
+Dockerfile, Compose y workflow se conservan como base para que el equipo los implemente y compruebe. Docker, GitHub Actions y el túnel público se ejecutaron y comprobaron (CI en verde, contenedor y túnel con las cuatro llamadas); no hay GPU local, y la medición en GPU se hizo en una T4 de Kaggle. El README no sustituye el informe final exigido por la rúbrica.
 
 Fuentes de la revisión: [PatchCore, CVPR 2022](https://www.amazon.science/publications/towards-total-recall-in-industrial-anomaly-detection), [implementación oficial](https://github.com/amazon-science/patchcore-inspection), [memoria channels-last en PyTorch](https://docs.pytorch.org/tutorials/intermediate/memory_format_tutorial.html). No se transfieren métricas de MVTec a IMACASA.
 

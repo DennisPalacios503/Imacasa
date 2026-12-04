@@ -17,7 +17,7 @@ Convención de estados: **Cumplido** = existe y se ejecutó con evidencia · **P
 - Servicio FastAPI en Docker con `/health`, `/info`, `/predict`, autenticación HTTP Basic, contrato del PDF y una interfaz web.
 - Pipeline de dos etapas entrenadas: **etapa 1** localiza la hoja (segmentador entrenado, rechaza capturas no inspeccionables); **etapa 2** clasifica OK/DEFECTO con un modelo entrenado con **defectos sintéticos**.
 - El detector de anomalías original (2 referencias, umbral 1.2827057838) se conserva como evidencia de apoyo y de la falla PC08_164.
-- Lo que **no** existe: métricas sobre defectos reales, túnel público probado, CI ejecutado en GitHub, DVC/MLflow, medición en GPU, esquema de planta dibujado, tabla de datos, plan de 6 meses con presupuesto e informe PDF.
+- Lo que **no** existe: métricas sobre defectos reales, DVC/MLflow, esquema de planta dibujado, tabla de datos, plan de 6 meses con presupuesto e informe PDF.
 - Riesgo mayor para la presentación: **latencia** en CPU (hasta ~54 s en 2 vCPU; más de 187 s en el Docker de Windows del equipo con la foto DSC00485). Ver §5.
 
 # 2. Qué hicimos (cronología resumida)
@@ -55,7 +55,7 @@ Pruebas locales: `ruff` limpio; 56 `pytest` pasan con pesos; en una copia sin `.
 | `POST /predict` con campo `file` multipart | **Cumplido** | |
 | Contrato: `verdict`, `confidence`, `mode`, `image_size`, `inference_ms` (y `detections` solo en b/c) | **Cumplido** | En modo (a) no se devuelven `detections`. Hay campos extra (`verdict_source`, `anomaly_*`, `classifier`) que el contrato no prohíbe |
 | `verdict` solo `"OK"` o `"DEFECTO"` | **Cumplido** | Una captura no inspeccionable devuelve **HTTP 422**, nunca un tercer valor |
-| **Túnel público** y credenciales conocidas con antelación | **Falta** | Nadie ha probado ngrok/Cloudflare. El profesor automatiza las 4 pruebas `curl`: hay que comunicarle la URL antes |
+| **Túnel público** y credenciales conocidas con antelación | **Hecho** | Probado desde otra red el 2026-12-04 (4 llamadas correctas). Falta comunicar al profesor la URL y las credenciales antes |
 | Prueba en vivo con imagen «de su repo» | **Parcial** | Usar `examples/captura_cruda_DSC00437.jpg` (200 + OK). Cualquier otra foto puede dar 422 |
 
 ## 3.3 Demo del modelo de visión (PDF §IV · 15 pts)
@@ -80,11 +80,11 @@ Pruebas locales: `ruff` limpio; 56 `pytest` pasan con pesos; en una copia sin `.
 
 | Exigencia | Estado | Notas |
 |---|---|---|
-| CI en cada push: linter + pruebas del contrato + build de Docker | **Parcial** | `.github/workflows/ci.yml` (ruff + pytest en Ubuntu y Windows + docker build). **Nunca se ejecutó en GitHub** |
+| CI en cada push: linter + pruebas del contrato + build de Docker | **Cumplido** | `.github/workflows/ci.yml` (ruff + pytest en Ubuntu y Windows + docker build). Se ejecutó en GitHub Actions: 6 ejecuciones en verde (2026-12-02 y 2026-12-03) |
 | Describir cómo se despliega una versión nueva sin tumbar el servicio | **Parcial** | Descrito en `ARQUITECTURA_Y_OPERACION.md` (segundo contenedor, humo, cambio de proxy). El compose actual **no** lo implementa |
 | Versionado de datos y modelos: dado un veredicto, decir con qué versión se produjo | **Parcial** | Modelos por SHA-256 + manifiesto, verificados al arrancar; cada respuesta lleva identificadores; datos por hashes/IDs. **No hay DVC ni MLflow** (no afirmarlo) |
 | Reentrenamiento: disparador, datos (humano en el bucle, sin fuga), compuerta champion/challenger con rollback, monitoreo | **Parcial** | Política escrita (revisión mensual, 50 piezas etiquetadas por QA, división por máquina/pieza, rollback por release+manifiesto). Falta el umbral numérico de aceptación (no hay criterios de IMACASA) y `scripts/summarize_logs.py` solo describe pruebas locales |
-| Distribución de pesos | **Falta** | `*.pt` están en `.gitignore` (≈100 MB cada uno); quien clone no puede correr Docker sin ellos. Usar Release de GitHub y `scripts/fetch_model.py` (ahora descarga los tres modelos y verifica su SHA-256) |
+| Distribución de pesos | **Cumplido** (2026-12-03) | `*.pt` están en `.gitignore` (≈100 MB cada uno); quien clone no puede correr Docker sin ellos. Usar Release de GitHub y `scripts/fetch_model.py` (ahora descarga los tres modelos y verifica su SHA-256) |
 
 ## 3.6 Plan de desarrollo a 6 meses (PDF §VII · 15 pts)
 
@@ -118,8 +118,8 @@ Punto de partida real: de 200 fotos solo ~25 sirven; no hay defectos reales conf
 |---|---|---|
 | PDF ≤ 25 páginas (sin anexos), APA o IEEE | **Falta** | Solo existen documentos técnicos en markdown |
 | Repo con servicio, Dockerfile, workflow y cómo correrlo; enlace en la portada | **Parcial** | Contenido listo; falta publicar el repositorio **privado** y poner el enlace |
-| Portada con URL del túnel y credenciales | **Falta** | Depende del túnel |
-| Servicio activo en la presentación con interfaz | **Parcial** | La interfaz existe; falta el túnel |
+| Portada con URL del túnel y credenciales | **Falta** | Se completa al entregar |
+| Servicio activo en la presentación con interfaz | **Parcial** | La interfaz existe y el túnel responde |
 | «Vendan el producto a IMACASA» | **Parcial** | `docs/GUION_PRESENTACION.md` existe; ensayarlo |
 
 # 4. Qué falta, en orden de prioridad
@@ -152,7 +152,7 @@ Punto de partida real: de 200 fotos solo ~25 sirven; no hay defectos reales conf
 - Que un `DEFECTO` sea un defecto físico confirmado; que el contorno azul sea una caja de defecto; que haya modo (b) o (c).
 - Que el clasificador detecte defectos reales: se entrenó con defectos dibujados y falló en la única foto real con defecto visible.
 - Que la segmentación esté validada: IoU 0.898 es optimista (5 fotos, máscaras automáticas, época elegida con esas fotos).
-- Que existan DVC, MLflow, túnel público, CI remoto ejecutado, benchmark en GPU o imagen GPU probada.
+- Que existan DVC, MLflow o imagen GPU probada.
 - Que el umbral 1.2827057838 esté calibrado: salió de controles cruzados de 2 referencias.
 - La promesa de «menos de 35 ms» del Checkpoint 1.
 

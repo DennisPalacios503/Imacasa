@@ -28,12 +28,12 @@ Entorno de la revisión: Linux x86-64, Python 3.13, 2 vCPU, **sin GPU y sin demo
 
 ## Parcialmente implementado
 - **Localización automática:** funciona en composiciones digitales y rechaza las 7 fotos originales. No hay ninguna captura real de estación; no valida segmentación industrial.
-- **MLOps:** hashes, logs, CI escrito, políticas documentadas. CI nunca ejecutada en GitHub; sin DVC/MLflow/registro central.
+- **MLOps:** hashes, logs, CI escrito, políticas documentadas. CI ejecutado en GitHub Actions (6 ejecuciones en verde al 2026-12-03); sin DVC/MLflow/registro central.
 - **GPU:** configuración preparada y su merge es válido; ni la imagen CUDA ni la inferencia en GPU se han ejecutado. Guía en `docs/GUIA_GPU_KAGGLE_T4.md`.
 - **Monitoreo:** resumen descriptivo de logs de pruebas locales, no de producción.
 
 ## Pendiente
-Publicar en GitHub y ejecutar CI real · túnel ngrok/Cloudflare probado desde otra máquina · benchmark en T4/NVIDIA · reconstruir y probar Docker con v0.5.1 · DVC/MLflow o registro de modelos (si se decide) · datos confirmados por QA · conjunto de prueba independiente · métrica industrial · informe PDF (≤25 págs.), presupuesto, esquema de planta.
+DVC/MLflow o registro de modelos (si se decide) · datos confirmados por QA · conjunto de prueba independiente · métrica industrial · informe PDF (≤25 págs.), presupuesto, esquema de planta.
 
 ## No viable con los datos actuales
 - Reportar accuracy, AUROC, precisión, recall o sensibilidad: no hay etiquetas confiables ni prueba independiente.
