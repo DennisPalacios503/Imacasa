@@ -1,0 +1,96 @@
+{
+  "created_utc": "2026-12-04T03:59:27.458335+00:00",
+  "runtime": {
+    "device": "cpu",
+    "torch": "2.11.0+cu130",
+    "gpu": null,
+    "threads": 4,
+    "reference_images": 2,
+    "reference_windows": 157,
+    "feature_dimensions": 1536,
+    "defect_classifier": null,
+    "memory_format": "channels_last"
+  },
+  "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB",
+  "cuda_build": "13.0",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "torch_threads": 4,
+  "repeats": 1,
+  "verdict_source": "anomaly-detector",
+  "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+  "records": [
+    {
+      "image": "examples/bench_DSC00437.jpg",
+      "image_size": [
+        1600,
+        1200
+      ],
+      "image_sha256": "6754218c9b4172be669321dd21e0a00ca598eaabebdd1b97c518de6a7a50cb41",
+      "rows": [
+        {
+          "warmup": true,
+          "decode_ms": 24.776642000006177,
+          "localize_ms": 3935.7047299999977,
+          "model_ms": 6695.293357999958,
+          "total_ms": 10655.774729999961,
+          "windows": 57,
+          "verdict": "OK",
+          "region_source": "automatic_learned"
+        },
+        {
+          "warmup": false,
+          "decode_ms": 17.94187799998781,
+          "localize_ms": 2384.652439999968,
+          "model_ms": 6608.725672999981,
+          "total_ms": 9011.319990999937,
+          "windows": 57,
+          "verdict": "OK",
+          "region_source": "automatic_learned"
+        }
+      ],
+      "median_total_ms": 9011.319990999937,
+      "median_localize_ms": 2384.652439999968,
+      "median_model_ms": 6608.725672999981,
+      "windows": 57,
+      "verdict": "OK"
+    },
+    {
+      "image": "examples/bench_DSC00485.jpg",
+      "image_size": [
+        1600,
+        1200
+      ],
+      "image_sha256": "882c12082ec24d4d916e1b3d8339420594285f2c743f2275d07774f42012ea87",
+      "rows": [
+        {
+          "warmup": true,
+          "decode_ms": 17.307279999954517,
+          "localize_ms": 2441.578494000055,
+          "model_ms": 65709.43732699993,
+          "total_ms": 68168.32310099994,
+          "windows": 597,
+          "verdict": "DEFECTO",
+          "region_source": "automatic_learned"
+        },
+        {
+          "warmup": false,
+          "decode_ms": 16.51149400004215,
+          "localize_ms": 2423.3207799999263,
+          "model_ms": 65967.3352320001,
+          "total_ms": 68407.16750600007,
+          "windows": 597,
+          "verdict": "DEFECTO",
+          "region_source": "automatic_learned"
+        }
+      ],
+      "median_total_ms": 68407.16750600007,
+      "median_localize_ms": 2423.3207799999263,
+      "median_model_ms": 65967.3352320001,
+      "windows": 597,
+      "verdict": "DEFECTO"
+    }
+  ],
+  "scope": "Latencia del pipeline completo sin HTTP. Pocas imágenes y repeticiones; no mide calidad."
+}

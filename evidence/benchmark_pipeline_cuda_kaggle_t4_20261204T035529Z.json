@@ -1,0 +1,136 @@
+{
+  "created_utc": "2026-12-04T03:55:29.269245+00:00",
+  "runtime": {
+    "device": "cuda",
+    "torch": "2.11.0+cu130",
+    "gpu": "Tesla T4",
+    "threads": 4,
+    "reference_images": 2,
+    "reference_windows": 157,
+    "feature_dimensions": 1536,
+    "defect_classifier": null,
+    "memory_format": "channels_last"
+  },
+  "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB",
+  "cuda_build": "13.0",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "torch_threads": 4,
+  "repeats": 3,
+  "verdict_source": "anomaly-detector",
+  "model_sha256": "50ec203877bff054f6ca4ed0a4f29329c2d489e1d5b55fe06fbb3478d175a86c",
+  "records": [
+    {
+      "image": "examples/bench_DSC00437.jpg",
+      "image_size": [
+        1600,
+        1200
+      ],
+      "image_sha256": "6754218c9b4172be669321dd21e0a00ca598eaabebdd1b97c518de6a7a50cb41",
+      "rows": [
+        {
+          "warmup": true,
+          "decode_ms": 30.463372000042455,
+          "localize_ms": 4142.709735999972,
+          "model_ms": 3710.5448249999995,
+          "total_ms": 7883.717933000014,
+          "windows": 57,
+          "verdict": "OK",
+          "region_source": "automatic_learned"
+        },
+        {
+          "warmup": false,
+          "decode_ms": 22.026586999970732,
+          "localize_ms": 2553.0257830000096,
+          "model_ms": 419.92277399998557,
+          "total_ms": 2994.975143999966,
+          "windows": 57,
+          "verdict": "OK",
+          "region_source": "automatic_learned"
+        },
+        {
+          "warmup": false,
+          "decode_ms": 14.839736999988418,
+          "localize_ms": 2550.0803529999985,
+          "model_ms": 429.7510179999904,
+          "total_ms": 2994.6711079999773,
+          "windows": 57,
+          "verdict": "OK",
+          "region_source": "automatic_learned"
+        },
+        {
+          "warmup": false,
+          "decode_ms": 15.858983999976317,
+          "localize_ms": 2646.1337360000243,
+          "model_ms": 402.867050999987,
+          "total_ms": 3064.8597709999876,
+          "windows": 57,
+          "verdict": "OK",
+          "region_source": "automatic_learned"
+        }
+      ],
+      "median_total_ms": 2994.975143999966,
+      "median_localize_ms": 2553.0257830000096,
+      "median_model_ms": 419.92277399998557,
+      "windows": 57,
+      "verdict": "OK"
+    },
+    {
+      "image": "examples/bench_DSC00485.jpg",
+      "image_size": [
+        1600,
+        1200
+      ],
+      "image_sha256": "882c12082ec24d4d916e1b3d8339420594285f2c743f2275d07774f42012ea87",
+      "rows": [
+        {
+          "warmup": true,
+          "decode_ms": 13.886709000018982,
+          "localize_ms": 2671.577388000003,
+          "model_ms": 3411.1228139999525,
+          "total_ms": 6096.586910999975,
+          "windows": 597,
+          "verdict": "DEFECTO",
+          "region_source": "automatic_learned"
+        },
+        {
+          "warmup": false,
+          "decode_ms": 17.23278100001835,
+          "localize_ms": 2494.506967999996,
+          "model_ms": 3400.7627599999637,
+          "total_ms": 5912.502508999978,
+          "windows": 597,
+          "verdict": "DEFECTO",
+          "region_source": "automatic_learned"
+        },
+        {
+          "warmup": false,
+          "decode_ms": 15.629226999976709,
+          "localize_ms": 2547.0885839999937,
+          "model_ms": 3455.4341400000226,
+          "total_ms": 6018.151950999993,
+          "windows": 597,
+          "verdict": "DEFECTO",
+          "region_source": "automatic_learned"
+        },
+        {
+          "warmup": false,
+          "decode_ms": 13.821938000035061,
+          "localize_ms": 2321.594364999953,
+          "model_ms": 3451.6883169999915,
+          "total_ms": 5787.10461999998,
+          "windows": 597,
+          "verdict": "DEFECTO",
+          "region_source": "automatic_learned"
+        }
+      ],
+      "median_total_ms": 5912.502508999978,
+      "median_localize_ms": 2494.506967999996,
+      "median_model_ms": 3451.6883169999915,
+      "windows": 597,
+      "verdict": "DEFECTO"
+    }
+  ],
+  "scope": "Latencia del pipeline completo sin HTTP. Pocas imágenes y repeticiones; no mide calidad."
+}
