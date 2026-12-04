@@ -3,6 +3,8 @@
 ## 0.6.7 (documentación) — 2026-12-03
 - `README.md` reescrito según la rúbrica: cómo correr, contrato, resultados y fallos, esquema de planta, MLOps (CI/CD, versionado, reentrenamiento, monitoreo), plan a 6 meses, hardware y costos, estimación de datos, tres estaciones y estado honesto. El README técnico anterior pasó a `docs/DETALLE_TECNICO.md`.
 - Nuevo `scripts/benchmark_pipeline.py` y `docs/benchmark_gpu_kaggle.ipynb`; evidencia en `evidence/benchmark_pipeline_*.json`: GPU T4 3.0 s y 5.9 s por pieza, CPU 9.0 s y 68.4 s (sin clasificador cargado).
+- CI en GitHub Actions ejecutado: 6 ejecuciones en verde. Release `model-v0.6.7` publicado con los tres modelos; `scripts/fetch_model.py` verificado (descarga y SHA-256) y ahora funciona sin GitHub CLI (token `GITHUB_TOKEN` si el repositorio es privado).
+- Docker CPU en Windows con v0.6.7: `/health`, `/info` y `/predict` correctos con el clasificador cargado (26.6 s en CPU de escritorio).
 - `pyproject.toml`: ruff excluye los notebooks de `docs/`. La versión de la aplicación sigue en 0.6.7.
 
 ## 0.6.7 — 2026-12-02: CI sin pesos

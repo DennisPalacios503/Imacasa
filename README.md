@@ -30,11 +30,13 @@ Requisitos: Docker Desktop y Python 3.12 (para generar credenciales). Los pesos 
 python scripts/setup_local.py            # en Windows: INICIAR.bat lo hace por ti
 
 # 2) Pesos: tres archivos en models/ (modelo_v2.pt, localizador_hoja.pt, clasificador_defectos.pt)
-python scripts/fetch_model.py --repo PROPIETARIO/REPOSITORIO   # verifica SHA-256 contra los manifiestos
+python scripts/fetch_model.py --repo DennisPalacios503/Imacasa   # verifica SHA-256 contra los manifiestos
 
 # 3) Servicio
 docker compose up --build -d             # CPU. Para NVIDIA: docker compose -f compose.yaml -f compose.gpu.yaml up --build -d
 ```
+
+El repositorio es privado: la descarga necesita acceso. Con GitHub CLI (`gh auth login`) funciona directamente; sin él, definir antes un token de lectura (`$env:GITHUB_TOKEN="..."` en PowerShell; token clásico con permiso `repo`, o *fine-grained* con *Contents: read* si es el dueño). Cada archivo se acepta solo si su SHA-256 coincide con `models/*manifest.json`.
 
 Abrir **http://localhost:8000** e ingresar con `API_USER` y `API_PASSWORD` de `.env`. En Windows también existen `INICIAR.bat`, `PROBAR.bat` y `DETENER.bat`.
 
@@ -124,7 +126,7 @@ Quién opera: QA. Dónde: al final de PC08, sin detener la línea. Dispositivo d
 
 ## 5. MLOps
 
-**CI (en cada push y PR) — `.github/workflows/ci.yml`:** `ruff check .`, `pytest` en Ubuntu y Windows (con reporte JUnit como artefacto) y `docker build`. **Estado honesto: el workflow existe pero aún no se ejecutó en GitHub**; se ejecuta con el primer `push`. Las pruebas que necesitan pesos se omiten cuando faltan, para que el CI funcione sin los `.pt` (v0.6.7).
+**CI (en cada push y PR) — `.github/workflows/ci.yml`:** `ruff check .`, `pytest` en Ubuntu y Windows (con reporte JUnit como artefacto) y `docker build`. **Estado: ejecutado en GitHub Actions.** Las 6 ejecuciones (pushes del 2 y 3 de diciembre de 2026, incluida la etiqueta `v0.6.7`) terminaron en verde; se ven en la pestaña *Actions* del repositorio. Las pruebas que necesitan pesos se omiten cuando faltan, para que el CI funcione sin los `.pt` (v0.6.7).
 
 **CD (despliegue de una versión nueva sin tumbar el servicio) — propuesta, no implementada:** el compose actual levanta un solo servicio. El procedimiento propuesto es: construir la imagen etiquetada con el SHA del commit, arrancar el candidato en un segundo contenedor y puerto, esperar `/health` y una prueba de humo con `examples/`, cambiar el proxy al candidato, conservar el contenedor anterior y revertir el proxy si hay errores.
 
@@ -148,33 +150,35 @@ Quién opera: QA. Dónde: al final de PC08, sin detener la línea. Dispositivo d
 |---|---|---|---|
 | 1 | Catálogo de defectos y tolerancias firmado con QA; metas acordadas; compra del equipo | IMACASA (Calidad, Compras) · Equipo | Catálogo firmado y pedido emitido |
 | 2 | Cabina fabricada; cámara, luz y nodo instalados; servicio en la red local; tiempo por pieza medido | IMACASA (Mantenimiento) · Equipo | Captura repetible y tiempo por pieza < 10 s |
-| 3 | ~1,000 machetes (2,000 imágenes) de varios turnos y lotes, ≥ 250 defectuosos validados; modelo v1 | Operación y QA · Equipo | Datos separados por máquina y lote; modelo v1 medido contra el criterio de QA |
+| 3 | ~1,000 machetes (2,000 imágenes); ≥ 250 defectuosos tomados del descarte y de piezas retenidas, validados por QA; modelo v1 | Operación y QA · Equipo | Datos separados por máquina y lote; modelo v1 medido contra el criterio de QA |
 | 4 | Piloto en sombra: el sistema opina sin rechazar; QA compara; tablero activo | QA · Equipo | Falsas alarmas y omisiones medidas contra las metas |
 | 5 | Reentrenamiento con casos confirmados; el nuevo modelo reemplaza al vigente solo si supera el criterio en el conjunto fijo; reversa probada | Equipo · QA | Modelo aprobado por QA |
 | 6 | Operación supervisada en PC08 (QA decide); informe de resultados y retorno; diseño de réplica | Gerencia · QA · Equipo | Decisión de gerencia: replicar |
 | 7–9 | Réplica en PC10 y PC12 con su propio catálogo y modelo | IMACASA · Equipo | Resultados de PC08 |
 
-**Riesgos y mitigación.** Pocos defectos reales al inicio → se arranca detectando piezas «distintas a las buenas» mientras QA acumula defectos confirmados. Reflejos del acero pulido y luz de planta → cabina cerrada con luz constante, medido antes de aprobar. Tiempo de respuesta y falsas alarmas → nodo con GPU, piloto en sombra y metas acordadas antes de ver resultados. **IMACASA aporta:** acceso a la línea y a las piezas, ≈ 250 h de QA y operación, taller para fabricar la cabina, espacio, energía y red, y un responsable con autoridad para aprobar el catálogo de defectos.
+**Riesgos y mitigación.** Pocos defectos reales → los defectuosos salen del descarte y de las piezas retenidas por QA desde el mes 1; si la tasa de defectos es baja, el mes 3 se extiende hasta reunirlos, y mientras tanto se detectan piezas «distintas a las buenas». Reflejos del acero pulido y luz de planta → cabina cerrada con luz constante, medido antes de aprobar. Tiempo de respuesta y falsas alarmas → nodo con GPU, piloto en sombra y metas acordadas antes de ver resultados. **IMACASA aporta:** acceso a la línea y a las piezas, ≈ 250 h de QA y operación, taller para fabricar la cabina, espacio, energía y red, y un responsable con autoridad para aprobar el catálogo de defectos.
 
 ## 7. Hardware, software y costos
 
-Precios de lista en USD, sin impuestos ni envío, consultados en diciembre de 2026, con fuentes y cálculo de horas en el anexo del informe. Los rangos son estimaciones del equipo; la compra requiere cotización local, y IMACASA debe recabar sus datos reales (reclamos, producción, tarifas) para afinarlos.
+Precios de lista en USD, sin impuestos ni envío, consultados en diciembre de 2026, con fuentes y cálculo de horas en el anexo del informe. Los rangos son estimaciones del equipo; la compra requiere cotización local, y IMACASA debe recabar sus datos reales (reclamos, producción, tarifas) para afinarlos. El IVA y el flete se calcularon sobre todo el equipo (criterio prudente); los aranceles los confirma un agente aduanal.
 
 | Rubro | Base | Rango |
 |---|---|---|
-| Cámara industrial 5 MP GigE, lente 12 mm, iluminación difusa y rasante | 1,550 | 980 – 2,830 |
-| Cabina con cuna y tope | 800 | 400 – 1,200 |
+| Cámara industrial 5 MP GigE, lente 12 mm, iluminación difusa y rasante | 1,550 | 980 – 2,230 |
+| Cabina con cuna y tope (taller de IMACASA, materiales) | 800 | 400 – 1,200 |
 | Nodo de cómputo industrial con GPU | 2,500 | 1,430 – 4,970 |
 | Pantalla táctil, red industrial y respaldo eléctrico | 900 | 550 – 1,400 |
 | Software (código abierto, sin licencias) | 0 | 0 |
+| Flete, seguro e IVA 13 % de importación del equipo | 1,495 | 870 – 2,550 |
 | Instalación y puesta en marcha | 600 | 400 – 800 |
 | Ingeniería (≈ 300 h × 20 USD) | 6,000 | 3,750 – 12,000 |
 | Personal de IMACASA (≈ 250 h) y cómputo de entrenamiento | 1,550 | 1,050 – 2,050 |
-| Imprevistos (10 %) | 1,390 | 860 – 2,530 |
-| **Total del piloto en PC08 (una vez)** | **15,290** | **9,420 – 27,780** |
-| Mantenimiento anual (≈ 10 % del equipo) | 575 | 340 – 1,560 |
+| Capacitación de QA, operación y mantenimiento | 250 | 150 – 400 |
+| Imprevistos (10 %) | 1,565 | 960 – 2,760 |
+| **Total del piloto en PC08 (una vez)** | **17,210** | **10,540 – 30,360** |
+| Operación anual: mantenimiento, soporte remoto (4 h/mes) y seguro | 1,625 | 870 – 3,160 |
 
-Cada estación adicional (PC10, PC12) cuesta ≈ 11,300 USD; tres estaciones, ≈ 37,800 USD. Punto de equilibrio: para recuperar el piloto en 12 meses, el sistema debe evitar pérdidas de unos 1,300 USD al mes (por ejemplo, 26 reclamos de 50 USD); IMACASA conoce sus cifras reales y debe confirmarlas.
+Cada estación adicional (PC10 o PC12) cuesta ≈ 13,200 USD; tres estaciones, ≈ 43,600 USD. **Retorno** (supone USD 50 por reclamo, dato nuestro y no de IMACASA, descuenta la operación anual y cuenta los meses desde la operación supervisada, mes 6; depende además de la tasa de detección, que el piloto mide): con 15 reclamos evitados al mes la inversión se recupera en ≈ 28 meses, con 30 en ≈ 13 y con 60 en ≈ 6. No hay datos de producción ni de reclamos de IMACASA: en el mes 1 se le solicitan (reclamos del último año con su costo, piezas por turno, tarifas de QA y mantenimiento, medidas del machete más largo) para reemplazar estos supuestos.
 
 **Software:** Python 3.12, PyTorch, FastAPI, Docker/Compose, OpenCV; el software de la cámara (Basler pylon) es gratuito. **Cómputo:** CPU para pruebas; GPU (T4 medida) para la meta de < 10 s. El kit de desarrollo tipo Jetson sirve para pruebas, no como nodo definitivo.
 
@@ -209,13 +213,13 @@ PC08 es la única estación implementada. PC10 (montaje) y PC12 (inyectado) usan
 
 | Elemento | Estado |
 |---|---|
-| Servicio FastAPI, contrato, autenticación, Docker, interfaz | Hecho y probado localmente; Docker CPU lo ejecutó el equipo en Windows |
+| Servicio FastAPI, contrato, autenticación, Docker, interfaz | Hecho. Docker CPU en Windows con v0.6.7 (2026-12-03): `/health` 200, `/info` 401 sin credenciales y 200 con ellas, `/predict` 200 con `OK` y el clasificador cargado; 26.6 s en una CPU de escritorio |
 | Pipeline de dos etapas con modelos entrenados | Hecho; entrenado con datos sintéticos y de una sola sesión |
 | Medición de latencia en GPU T4 | Hecha (sección 3), sin el clasificador |
-| CI en GitHub | Escrito, **no ejecutado todavía** |
-| Túnel público (ngrok) | **Pendiente de probar** desde otra red |
-| Pesos en *Release* de GitHub | **Pendiente de publicar** (`model-v0.6.7`) |
-| `INICIAR.bat`, `PROBAR.bat`, `DETENER.bat` | Escritos; **sin probar en Windows** |
+| CI en GitHub | Ejecutado: 6 ejecuciones en verde (ruff, pytest en Ubuntu y Windows y docker build) |
+| Túnel público (ngrok) | Probado desde otra red el 2026-12-04: `/health` 200, `/info` 401 sin credenciales y 200 con ellas, `/predict` 200 con `OK` y el clasificador cargado (≈ 12 s en CPU). El túnel debe estar encendido durante la evaluación |
+| Pesos en *Release* de GitHub (`model-v0.6.7`) | Publicado y verificado: `scripts/fetch_model.py` descargó los tres modelos y sus SHA-256 coincidieron (repositorio privado, con token) |
+| `INICIAR.bat`, `PROBAR.bat`, `DETENER.bat` | Escritos. En un Windows 11 con el *Control inteligente de aplicaciones* activo el sistema los bloquea (no tienen firma); en ese caso se usan los comandos de la sección 1 (`python scripts/setup_local.py` y `docker compose up --build -d`), que sí se ejecutaron con éxito |
 | DVC / MLflow, CD sin interrupción, tablero y base de datos | Propuestos; no implementados (el prototipo guarda un registro por inspección en archivo) |
 | Métricas sobre defectos reales de IMACASA | No existen; requieren los datos del plan |
 | Informe a IMACASA | `Reporte_IMACASA_v2` (3 páginas + anexo) |
