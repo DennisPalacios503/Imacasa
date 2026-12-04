@@ -16,12 +16,12 @@ Antes de empezar: `INICIAR.bat` ejecutado, túnel abierto, URL y credenciales ya
 - "Los puntajes y el umbral exactos, con su contexto."
 
 ## No se dice
-Accuracy/AUROC/recall/sensibilidad industrial · "detecta defectos reales" · "defecto confirmado" · "modo B/C" · "validado en planta" · que el contorno azul es una caja de defecto · que DVC, MLflow, túnel, CI remoto o GPU funcionan si no se ejecutaron · tiempos sin hardware ni repeticiones.
+Accuracy/AUROC/recall/sensibilidad industrial · "detecta defectos reales" · "defecto confirmado" · "modo B/C" · "validado en planta" · que el contorno azul es una caja de defecto · que DVC, MLflow, túnel, CI remoto o GPU funcionan si no se ejecutaron · tiempos sin hardware ni repeticiones; que el clasificador se midió en GPU (solo se midió el detector de apoyo).
 
 ## Preguntas difíciles
 - *¿Por qué usaron defectos sintéticos?* Porque no hay defectos reales confirmados; sirven para demostrar el mecanismo, y así se declara. No miden desempeño real.
 - *¿Por qué falla en la foto con defecto real?* El clasificador solo vio defectos dibujados, de una sola sesión de fotos; es el límite esperado con tan pocos datos.
 - *¿Por qué no cambian el umbral?* Se fijó con datos de validación y moverlo para acomodar casos sería ajustar a lo observado, sin datos independientes.
 - *¿Y la precisión?* No se puede medir: no hay etiquetas confiables ni prueba independiente. El plan de datos (tabla) dice cuánto hace falta.
-- *¿Por qué tarda?* Corre en CPU y revisa todas las ventanas de la hoja. En GPU sería mucho menor, pero no lo medimos.
+- *¿Por qué tarda?* En CPU revisa todas las ventanas de la hoja. En una GPU T4 medimos 3.0 s (hoja estándar) y 5.9 s (hoja grande, 597 ventanas), contra 9.0 s y 68.4 s en CPU; esa medición usó el detector de apoyo, no el clasificador (`evidence/benchmark_pipeline_*.json`).
 - *¿Funciona en planta?* No probado: es una propuesta de estación con cámara cenital, luz controlada y cuna con escala.
