@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.6.7 (documentación) — 2026-12-03
+- `README.md` reescrito según la rúbrica: cómo correr, contrato, resultados y fallos, esquema de planta, MLOps (CI/CD, versionado, reentrenamiento, monitoreo), plan a 6 meses, hardware y costos, estimación de datos, tres estaciones y estado honesto. El README técnico anterior pasó a `docs/DETALLE_TECNICO.md`.
+- Nuevo `scripts/benchmark_pipeline.py` y `docs/benchmark_gpu_kaggle.ipynb`; evidencia en `evidence/benchmark_pipeline_*.json`: GPU T4 3.0 s y 5.9 s por pieza, CPU 9.0 s y 68.4 s (sin clasificador cargado).
+- `pyproject.toml`: ruff excluye los notebooks de `docs/`. La versión de la aplicación sigue en 0.6.7.
+
 ## 0.6.7 — 2026-12-02: CI sin pesos
 - Las pruebas que leen `models/localizador_hoja.pt` y `models/clasificador_defectos.pt` se omiten cuando faltan (los `.pt` están en `.gitignore`); antes el CI de GitHub habría fallado. Simulado con una copia sin pesos.
 - `.github/workflows/ci.yml`: `checkout@v6` (última versión confirmada: v6.0.2), `setup-python@v5`, `upload-artifact@v4`. Antes `@v7`, no confirmada. El CI sigue SIN ejecutarse en GitHub: queda pendiente hasta el primer `push`.

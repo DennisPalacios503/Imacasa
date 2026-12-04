@@ -1,182 +1,234 @@
-# PC08 — demostrador de inspección visual
+# PC08 · Inspección visual de machetes asistida por IA — IMACASA
 
-Servicio de la estación **PC08**, versión de aplicación **0.5.1** (ver `CHANGELOG.md`), modo **A**: veredicto experimental por captura, con inferencia real de un modelo experimental. No es un detector industrial validado. **Estado verificable de cada afirmación: `docs/ESTADO_Y_ALCANCE.md`.** Guía de GPU: `docs/GUIA_GPU_KAGGLE_T4.md`. Guion de presentación: `docs/GUION_PRESENTACION.md`. El flujo es imagen → localización/validación de captura → características → distancia → regla provisional → respuesta.
+Demostrador y propuesta de implementación de la estación **PC08 (enderezado)** para IMACASA. Versión de la aplicación: **0.6.7** (`CHANGELOG.md`). Alcance declarado: **modo (a), Pass/Fail** — un veredicto `OK` o `DEFECTO` por pieza, sin cajas.
 
-**Trabajo en equipo y GPU:** consultar [Portabilidad y GitHub](docs/PORTABILIDAD_Y_GITHUB.md). **Control de entrega:** consultar [Matriz de rúbrica](docs/MATRIZ_RUBRICA.md). CPU es el modo predeterminado; para NVIDIA usar el archivo adicional `compose.gpu.yaml`. El mismo checkpoint se usa en ambos casos, con rendimiento distinto.
+> **Qué es y qué no es.** Es un prototipo funcional de extremo a extremo (foto → veredicto → registro) con modelos entrenados con pocas fotos de una sola sesión y defectos **dibujados por el equipo**. Demuestra el mecanismo; **no mide la precisión sobre defectos reales de IMACASA**, porque todavía no existen defectos reales confirmados por QA. Cada afirmación y su evidencia están en `docs/ESTADO_Y_ALCANCE.md`.
 
+## Contenido
 
-## Operación de estación v0.6: localizador entrenado + clasificador sintético
+1. [Cómo correrlo](#1-cómo-correrlo)
+2. [Qué hace el servicio (API y pipeline)](#2-qué-hace-el-servicio)
+3. [Resultados reales y casos donde falla](#3-resultados-y-casos-de-fallo)
+4. [Esquema de implementación en planta](#4-esquema-de-implementación-en-planta)
+5. [MLOps: CI/CD, versionado, reentrenamiento y monitoreo](#5-mlops)
+6. [Plan de implementación a 6 meses](#6-plan-a-6-meses)
+7. [Hardware, software y costos](#7-hardware-software-y-costos)
+8. [Estimación de datos](#8-estimación-de-datos)
+9. [Tres estaciones: PC08, PC10 y PC12](#9-tres-estaciones)
+10. [Qué está hecho y qué falta](#10-estado-del-proyecto)
+11. [Interfaz](#11-interfaz)
+12. [Estructura del repositorio y fuentes](#12-estructura-y-fuentes)
 
-**Interfaz.** Acceso con usuario y contraseña; una guía de condiciones para tomar la foto; carga de una imagen; un solo botón **Inspeccionar automáticamente** (arriba de la imagen); y el resultado (`OK`, `DEFECTO` o **Repetir captura**) con sus métricas: región, puntuación del clasificador y umbral, detector de anomalías de apoyo, tiempo y cobertura. El contorno azul es la hoja localizada, no una caja de defecto. Se quitaron los botones de simulación, el panel de evidencia, la comprobación de encuadre y la trazabilidad técnica.
+---
 
-**Pipeline.** Foto → localizador entrenado (`models/localizador_hoja.pt`) → ventanas 48×48 → WideResNet50-2 congelada → clasificador entrenado con defectos **sintéticos** (`models/clasificador_defectos.pt`) → veredicto `OK`/`DEFECTO`. El detector de anomalías contra 2 referencias sigue calculándose (`anomaly_score`, `anomaly_verdict`). Sin los archivos de los dos modelos nuevos, la API usa el localizador geométrico y el detector anterior. `VERDICT_SOURCE=anomaly` fuerza el detector anterior.
+## 1. Cómo correrlo
 
-**Rechazos.** Una captura sin hoja, con varias, de baja confianza o de forma/tamaño dudosos devuelve HTTP 422 `CAPTURE_NOT_INSPECTABLE`, sin veredicto: el contrato fija `verdict` en `OK` o `DEFECTO`. La interfaz muestra **Repetir captura**, nunca OK por falta de pieza.
-
-**Alcance.** El localizador se ajustó a pocas fotos de una sola sesión con máscaras automáticas revisadas a ojo; el clasificador se entrenó con defectos dibujados por el equipo. Demuestran el mecanismo y no miden desempeño sobre defectos reales de IMACASA. Detalle y casos de fallo en `docs/ESTADO_Y_ALCANCE.md`.
-
-- `POST /locate`, autenticado, entrega ubicación y tiempo sin ejecutar la clasificación. `/predict` acepta `region_mode=auto` (predeterminado), `manual` o `full_frame`; un polígono explícito conserva precedencia y un PNG con alfa conserva su máscara.
-- `app/capture_profile.json` versiona las reglas del localizador geométrico de respaldo; los criterios del localizador entrenado viajan en `/info`. Son parámetros experimentales, no tolerancias industriales.
-
-```sh
-python -m scripts.evaluate_capture
-```
-
-Esta prueba ejecuta la red real sobre dos composiciones aceptadas, comprueba un rechazo por geometría y prueba las siete fotos originales con fondo complejo. El resultado está en `evidence/automatic_capture_results.json`. Los pesos y el umbral no cambiaron. Las composiciones aceptadas recuperaron exactamente sus máscaras de construcción y puntuaciones previas; esto no demuestra calidad de segmentación en capturas reales. Para pasar a piloto hay que capturar referencias reales con la cámara/luz/escala definitivas y volver a ajustar/calibrar.
-
-No se implementó control de banda, sensores, PLC ni un ciclo industrial de 1–2 segundos. El localizador y el detector de anomalías son etapas separadas; los tiempos del segundo siguen dependiendo de CPU/GPU y superficie analizada.
-
-Fuente técnica: [segmentación por color en OpenCV](https://docs.opencv.org/4.x/da/d97/tutorial_threshold_inRange.html). Nuestra variante usa distancia de color Lab y controles geométricos, no un modelo de segmentación supervisado.
-
-## Inicio con Docker
-
-Estado: Docker Compose CPU fue ejecutado por el equipo con v0.4 (2026-11-30). Para v0.5.x **hay que reconstruir** (`docker compose down` y `docker compose up --build -d`) y volver a verificar; la ruta GPU no se ha ejecutado.
-
-Requisitos: Docker Desktop funcionando, Python para generar credenciales (o completar `.env` manualmente) y varios GB libres para dependencias e imágenes de contenedor. La descarga de dependencias requiere Internet; la inferencia no descarga pesos.
-
-1. Descomprimir el paquete completo y abrir una terminal en `pc08-demo`.
-2. Ejecutar `python scripts/setup_local.py`. Alternativa: copiar `.env.example` como `.env` y establecer una contraseña no vacía.
-3. Comprobar que `models/modelo_v2.pt` está presente. El paquete completo lo incluye; Git lo excluye por tamaño. `models/manifest.json` registra su SHA-256 y procedencia.
-4. Ejecutar `docker compose up --build -d`.
-5. Verificar `docker compose logs --tail 50` y abrir **http://localhost:8000**.
-6. Ingresar con las credenciales del archivo `.env`.
-7. Subir `examples/captura_cruda_DSC00437.jpg` y pulsar **Inspeccionar automáticamente**: debe dar `OK`. Con `examples/sintetico_DSC00437_defectos.png` debe dar `DEFECTO` (defectos dibujados). Con `examples/captura_cruda_rechazada_DSC00500.jpg` debe pedir **Repetir captura** (HTTP 422). Atajo en Windows: `INICIAR.bat` y `PROBAR.bat`.
-
-En CPU, una inspección puede tardar decenas de segundos según el equipo. Un solo trabajador evita duplicar el modelo y el banco en memoria. Solo se procesa una petición de inferencia a la vez; otras reciben 429 para reintentar. Los 35 ms del Checkpoint no son un rendimiento demostrado.
-
-### Qué hace la región
-
-La estación v0.5 procesa imágenes RGB con localización automática sobre fondo controlado; una toma incompatible se rechaza y se debe repetir. La API conserva `roi`, PNG con transparencia (alfa >127) y `region_mode=full_frame` únicamente para depuración técnica. El servicio nunca consulta el nombre ni el hash para escoger el veredicto. Los ejemplos conservan dimensiones y llevan una máscara manual solo para reproducir el experimento; la máscara no etiqueta defectos.
-
-Las ventanas excluyen algunos bordes y no permiten evaluar rebabas, torsión ni tolerancias. La interfaz de estación no presenta controles manuales al operador.
-
-## Prueba del profesor
-
-Con el contenedor en marcha, ejecutar `ngrok http 8000`. El túnel no está creado ni publicado por este paquete. Mantener la terminal activa y comprobar su URL HTTPS desde otro dispositivo. El dominio puede cambiar: colocar el vigente y las credenciales de demostración en la portada de la entrega privada.
-
-En PowerShell usar `curl.exe`:
+Requisitos: Docker Desktop y Python 3.12 (para generar credenciales). Los pesos de los modelos **no** están en Git por su tamaño (≈100 MB cada uno): se descargan de un *Release* de GitHub o vienen en el paquete completo.
 
 ```sh
-curl -i https://TU-TUNEL/health
-curl -i https://TU-TUNEL/info
-curl -i -u USUARIO https://TU-TUNEL/info
-curl -i -u USUARIO -F "file=@examples/PC08_159.png" https://TU-TUNEL/predict
+# 1) Credenciales (crea .env con una contraseña aleatoria)
+python scripts/setup_local.py            # en Windows: INICIAR.bat lo hace por ti
+
+# 2) Pesos: tres archivos en models/ (modelo_v2.pt, localizador_hoja.pt, clasificador_defectos.pt)
+python scripts/fetch_model.py --repo PROPIETARIO/REPOSITORIO   # verifica SHA-256 contra los manifiestos
+
+# 3) Servicio
+docker compose up --build -d             # CPU. Para NVIDIA: docker compose -f compose.yaml -f compose.gpu.yaml up --build -d
 ```
 
-`curl -u USUARIO` solicita la contraseña, evitando dejarla en el historial. Resultados esperados: 200 con `{"status":"ok"}`, 401 sin autenticación y 200 con autenticación válida. `/predict` recibe el campo multipart **file**. Para una foto nueva puede añadirse `roi` como JSON `[[x,y],...]`, mínimo tres puntos. La prueba de solo `file` funciona con los PNG de `examples/` y con las capturas crudas `examples/captura_cruda_DSC00437.jpg` y `..._DSC00485.jpg` (el localizador entrenado encuentra la hoja). `examples/captura_cruda_rechazada_DSC00500.jpg` es el caso de fallo documentado: devuelve 422 `CAPTURE_NOT_INSPECTABLE`, porque es un fotograma de la secuencia de afilado sin hoja inspeccionable. El contrato del enunciado fija `verdict` en `OK` o `DEFECTO`, por eso una captura no inspeccionable no recibe veredicto.
+Abrir **http://localhost:8000** e ingresar con `API_USER` y `API_PASSWORD` de `.env`. En Windows también existen `INICIAR.bat`, `PROBAR.bat` y `DETENER.bat`.
 
-## Contrato
+Pruebas rápidas desde la interfaz o con `curl`:
 
-`GET /health`: sin autenticación. El proceso no completa su arranque si falta el modelo o las credenciales.
+| Archivo de `examples/` | Resultado esperado |
+|---|---|
+| `captura_cruda_DSC00437.jpg` | `OK` |
+| `sintetico_DSC00437_defectos.png` | `DEFECTO` (los defectos están dibujados) |
+| `captura_cruda_rechazada_DSC00500.jpg` | HTTP 422 `CAPTURE_NOT_INSPECTABLE` → «Repetir captura» |
 
-`GET /info`: Basic Auth; equipo, estación, versión, modo, modelo, timestamp, hashes y límites.
+Prueba pública (túnel): con el contenedor en marcha, `ngrok http 8000` y las cuatro llamadas siguientes (en PowerShell, `curl.exe`):
 
-`POST /predict`: Basic Auth; `verdict`, `confidence`, `mode`, `image_size`, `inference_ms` y trazabilidad adicional. No incluye `detections` ni `label` porque el modo es A. La nueva `localization.bbox` ubica la superficie candidata, no un defecto. `image_size` describe dimensiones después de aplicar orientación EXIF. `inference_ms` mide decodificación, región e inferencia dentro del servicio; no incluye carga de pesos, transferencia de red ni espera del cliente.
+```sh
+curl -i https://TU-TUNEL/health                       # 200 {"status":"ok"}
+curl -i https://TU-TUNEL/info                         # 401 sin credenciales
+curl -i -u USUARIO https://TU-TUNEL/info              # 200
+curl -i -u USUARIO -F "file=@examples/captura_cruda_DSC00437.jpg" https://TU-TUNEL/predict   # 200, OK
+```
 
-`confidence` es **un índice no calibrado de separación del umbral**, requerido por el contrato; no es probabilidad de acierto. Fórmula: `0.5 + 0.5*(1-exp(-abs(score-threshold)/threshold))`. Se identifica mediante `confidence_kind`; la interfaz evita presentarlo como porcentaje de calidad. No usarlo para decisiones industriales.
+La URL del túnel vigente y las credenciales de demostración se entregan en la portada del informe privado, no en este repositorio.
 
-Errores: 401 credenciales; 422 imagen/región inválida o sin ventanas; 413 archivo vacío/grande (vacío: 422); 429 inferencia ocupada. PNG/JPEG, hasta 12 MB, 4096 píxeles por lado, un máximo de 16 megapíxeles totales (una imagen de 4096×4096 se rechaza) y 2500 ventanas. **Escala:** las ventanas son de 48×48 px y las fotos de referencia miden 1600×1200; una cámara de mayor resolución exige fijar la escala/distancia o reescalar de forma consistente y volver a calibrar, porque cambiar la escala cambia las puntuaciones. Para una exposición prolongada añadir límite de cuerpo y tasa en proxy; el control Content-Length de esta demo no sustituye un límite de streaming frente a clientes hostiles.
+Desarrollo y pruebas (Python 3.12): `pip install -r requirements-dev.txt`, `ruff check .`, `pytest -q`. Sin los `.pt`, las pruebas que los necesitan se omiten.
 
-## Modelo y honestidad de la demostración
+## 2. Qué hace el servicio
 
-WideResNet50-2 preentrenado en ImageNet, congelado; medias de layer2/layer3 por ventana de 48×48 ampliada a 224×224; vecino más cercano al banco de dos referencias provisionales. Variante inspirada en PatchCore, no implementación oficial. No se entrenó un YOLO ni un clasificador multiclase.
+**Contrato (`/health`, `/info`, `/predict`).**
 
-Umbral: **1.2827057838439941**, máximo p95 de seis controles cruzados (dos referencias, tres brillos). `DEFECTO` si el p95 de ventanas lo supera; en otro caso `OK`. Regla exploratoria seleccionada después de observar controles; no validada en conjunto independiente.
-
-| Ejemplo | Salida v2 esperada | Interpretación correcta |
+| Endpoint | Autenticación | Respuesta |
 |---|---|---|
-| PC08_159 | OK | No supera el umbral; no certifica conformidad. |
-| PC08_162 | DEFECTO | Desviación visual; puede responder a apariencia/iluminación. |
-| PC08_164 | OK | Omite una anomalía superficial candidata; caso fallido que debe mostrarse. |
+| `GET /health` | no | 200 `{"status":"ok"}` |
+| `GET /info` | HTTP Basic | equipo, estación, versión, modo, modelo, timestamp, hashes y límites |
+| `POST /predict` (campo multipart `file`) | HTTP Basic | `verdict` (`OK`/`DEFECTO`), `confidence`, `mode`, `image_size`, `inference_ms` y trazabilidad adicional |
 
-**Un ejemplo con salida DEFECTO no es un defecto real confirmado.** El requisito de evidencia con defecto real sigue pendiente de sustento. No afirmar cumplimiento industrial ni precisión medida. Las siete imágenes pueden compartir piezas; no reportar accuracy, AUROC ni sensibilidad industrial. La sensibilidad de PC08_164 al brillo está registrada en los resultados de Kaggle.
+En modo (a) no se devuelven `detections`. Una captura no inspeccionable (sin hoja, varias, baja confianza, forma o tamaño dudosos) devuelve **HTTP 422** sin veredicto: el sistema prefiere no opinar a inventar un resultado. Otros errores: 401 credenciales, 413 archivo grande, 429 inferencia ocupada. `confidence` es un índice **no calibrado** de separación del umbral, no una probabilidad de acierto.
 
-## Desarrollo y pruebas
+**Pipeline de dos etapas entrenadas.**
 
-Python 3.12:
-
-```sh
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# Linux/macOS: source .venv/bin/activate
-pip install -r requirements-dev.txt
-ruff check .
-pytest -q
-python -m scripts.smoke_real
+```
+foto → [etapa 1] localizador entrenado de la hoja (rechaza capturas no inspeccionables)
+     → ventanas de 48×48 sobre la hoja
+     → características WideResNet50-2 congelada (1536 dimensiones por ventana)
+     → [etapa 2] clasificador entrenado con defectos sintéticos
+     → veredicto OK/DEFECTO + registro (hashes de imagen y de modelos, tiempos, versión)
 ```
 
-Las pruebas de contrato usan un doble de prueba explícito; la aplicación de producción nunca lo selecciona. `scripts.smoke_real` carga el checkpoint y ejecuta los tres ejemplos; compara el p95 con Kaggle con tolerancia absoluta 0.01 y guarda evidencia local. No necesita credenciales reales: crea unas temporales dentro del proceso. No confundir los tiempos locales con mediciones de T4.
+El detector de anomalías original (2 referencias, umbral 1.2827057838) se sigue calculando como apoyo (`anomaly_score`, `anomaly_verdict`); `VERDICT_SOURCE=anomaly` lo restablece como fuente del veredicto. Detalle del contrato, ajuste y estudios previos: `docs/DETALLE_TECNICO.md`.
 
-La CI configurada ejecutará linter, pruebas de contrato y construcción Docker en cada push/PR. Queda activa al subir el código a GitHub. No se afirma haber ejecutado GitHub Actions antes de publicar el repositorio. El modelo se monta en ejecución: no se descarga un modelo ficticio ni se oculta la falta del archivo durante el arranque.
+## 3. Resultados y casos de fallo
 
-### Inicio sin Docker para desarrollo — ruta comprobada
+**Tiempo por pieza, medido en una GPU NVIDIA T4** (Kaggle, 4 núcleos de CPU, 3 repeticiones tras calentamiento; `evidence/benchmark_pipeline_*.json`, `scripts/benchmark_pipeline.py`, `docs/benchmark_gpu_kaggle.ipynb`):
 
-Con el entorno activado y dependencias instaladas, ejecutar `python scripts/setup_local.py` y después `python -m scripts.run_local`. Abrir http://localhost:8000 y usar las credenciales de `.env`. Esto permite desarrollar, pero **no sustituye** la verificación Docker requerida para la entrega. El programa valida el hash del checkpoint contra el manifiesto antes de cargarlo.
+| Foto (1600×1200) | Ventanas | GPU T4 | Solo CPU (4 núcleos) |
+|---|---|---|---|
+| DSC00437 (hoja estándar) | 57 | **3.0 s** | 9.0 s |
+| DSC00485 (hoja grande) | 597 | **5.9 s** | 68.4 s |
 
-## Estructura
+Limitación de esta medición: el veredicto vino del detector de anomalías (`defect_classifier: null` en los JSON); el clasificador, que opera sobre los mismos vectores, no se midió y se medirá en el piloto. La CPU de dos núcleos de un Docker de escritorio llegó a superar 3 minutos con la foto grande: por eso la propuesta incluye un nodo con GPU y una meta de **menos de 10 s por pieza**.
 
-- `app/`: motor y API, interfaz local servida por el mismo proceso.
-- `models/`: checkpoint propio, manifiesto y regla provisional.
-- `examples/`: superficies en PNG con alfa, incluidas para las pruebas de solo archivo.
-- `evidence/`: resultados reales y validaciones registradas.
-- `tests/`: autenticación, contrato, entradas inválidas, trazabilidad y regla.
-- `docs/`: arquitectura y operación futura.
+**Métricas de modelos (solo sintéticas u optimistas, no industriales).** El localizador alcanzó IoU 0.898 sobre cinco fotos de examen de una sola sesión. El clasificador obtuvo AUROC por ventana 0.959 y exactitud balanceada 0.95 **sobre defectos dibujados y de la misma sesión**. No se reporta exactitud, sensibilidad ni AUROC industrial.
 
-No publicar `.env` ni logs. El ZIP completo incluye los pesos; para GitHub conservarlos en un release/almacén autorizado y verificar el hash, no forzar su subida al repositorio normal. Subir imágenes empresariales solo con autorización correspondiente; el paquete se entrega localmente.
+**Casos donde el demo falla (se muestran, no se ocultan).**
 
-Fuentes: https://github.com/amazon-science/patchcore-inspection ; https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.wide_resnet50_2.html ; https://fastapi.tiangolo.com/advanced/security/http-basic-auth/
+1. El clasificador da `OK` en la única foto real con defecto visible (DSC00462) y `DEFECTO` en DSC00455.
+2. El detector de anomalías cambia PC08_164 de `OK` a `DEFECTO` al reducir el brillo a ×0.8 (`evidence/v051_PC08_164_brightness_repro.json`).
+3. DSC00440 pasa el localizador siendo un fotograma de afilado, no una pieza de inspección.
+4. Capturas sin hoja inspeccionable devuelven 422 (`DSC00500`).
 
+## 4. Esquema de implementación en planta
 
-## Ajuste reproducible y prueba de que la inferencia es real
-
-Aplicación v0.5, checkpoint v0.2 conservado. No se cambió el umbral para hacer pasar ejemplos. El ajuste es no paramétrico: calcula un banco de características de dos referencias; no aplica gradientes a la red ImageNet. El mismo `VisionEngine.encode` se usa al ajustar y al predecir, para evitar preprocesamientos divergentes. El flujo v0.5 reduce transferencia y visualización de evidencia por ventana en la interfaz de operación; no altera el cálculo del modelo ni promete menor latencia de inferencia.
-
-```sh
-python -m scripts.fit_model --output runs/rebuild
-python -m scripts.evaluate_model
+```
+ Final de PC08 (enderezado)                     Red local de planta
+┌──────────────────────────────┐               ┌────────────────────────────┐
+│ ① Operario de QA coloca el   │               │ ④ Nodo de cómputo con GPU │
+│   machete en la cuna con     │   GigE        │   (servicio de inspección, │
+│   tope y regla               │ ───────────►  │   sin depender de Internet)│
+│ ② Cámara cenital de 5 MP,    │               │ ⑤ Registro: foto, fecha,   │
+│   obturador global, luz      │               │   hora, estación, modelo   │
+│   difusa y rasante constante │               │   y veredicto              │
+│   dentro de cabina opaca     │ ◄───────────  │ ⑥ Tablero de calidad       │
+│ ③ Pantalla táctil: OK /      │   veredicto   │   (consulta de QA)         │
+│   DEFECTO / Repetir captura  │               └────────────────────────────┘
+└──────────────────────────────┘
 ```
 
-El primer comando verifica hashes de las siete fotos, utiliza únicamente las dos referencias para construir el banco y deriva un umbral de seis controles cruzados. Excluye la propia referencia del banco de cada control. Guarda un checkpoint real, manifiesto, política y resultados en una carpeta nueva. No sobrescribe ni promueve el modelo activo. Para repetir, usar otra carpeta de salida. El extractor se recupera del checkpoint entregado: no necesita descargar ImageNet ni aprender con datos de exploración.
+Quién opera: QA. Dónde: al final de PC08, sin detener la línea. Dispositivo de captura: cámara cenital fija en cabina. Dónde corre el modelo: nodo en la planta. Qué ve el operario: `OK`, `DEFECTO` o «Repetir captura». Lo marcado `DEFECTO` o «Repetir» pasa a revisión de QA, que confirma y alimenta el reentrenamiento. La decisión final sigue siendo humana. Diagrama gráfico: Figura 2 del informe.
 
-El segundo ejecuta cinco fotos por la API con pesos reales, compara con Kaggle, comprueba que el p95 se reconstruye desde distancias de ventanas, repite una foto cambiando su nombre y prueba por separado los bancos de ambas referencias. Su evidencia queda en `evidence/evaluation_real.json`. No es una evaluación de exactitud industrial: faltan etiquetas y prueba independiente.
+## 5. MLOps
 
-`evidence/fit_results.json` conserva la reconstrucción ejecutada. Las fotos mínimas y su selección están en `data/pc08`; `data/audit` contiene el manifiesto de las 200 fotos auditadas, no las 200 imágenes. Las siete fotos no son siete piezas confirmadas ni siete muestras de prueba independientes.
+**CI (en cada push y PR) — `.github/workflows/ci.yml`:** `ruff check .`, `pytest` en Ubuntu y Windows (con reporte JUnit como artefacto) y `docker build`. **Estado honesto: el workflow existe pero aún no se ejecutó en GitHub**; se ejecuta con el primer `push`. Las pruebas que necesitan pesos se omiten cuando faltan, para que el CI funcione sin los `.pt` (v0.6.7).
 
-## Evidencia visual y trazabilidad
+**CD (despliegue de una versión nueva sin tumbar el servicio) — propuesta, no implementada:** el compose actual levanta un solo servicio. El procedimiento propuesto es: construir la imagen etiquetada con el SHA del commit, arrancar el candidato en un segundo contenedor y puerto, esperar `/health` y una prueba de humo con `examples/`, cambiar el proxy al candidato, conservar el contenedor anterior y revertir el proxy si hay errores.
 
-La interfaz v0.6.x muestra solo el resultado y sus métricas (ver arriba). La trazabilidad completa sigue en la respuesta JSON de `/predict`. El mapa de distancias, la comprobación de encuadre y los botones de simulación ya **no** forman parte de la interfaz; `evidence=true` sigue disponible por API. **No son cajas de defecto y no declara modo B.** No existe un umbral por píxel validado. Las ventanas tampoco cubren todos los bordes. La respuesta de la API con `evidence=true` incluye distancia y referencia más cercana de cada ventana; el JSON descargable desde la interfaz no la incluye.
+**Versionado: dado un veredicto, con qué versión se produjo.** Código por commit y *release*; modelos por SHA-256 y manifiesto (`models/*manifest.json`), verificados al arrancar (`scripts/fetch_model.py` y el arranque rechazan un hash distinto); datos por hashes e identificadores (`data/audit/`). Cada respuesta de `/predict` lleva los identificadores de modelo, datos y política. **No se usa DVC ni MLflow**: se propone adoptar DVC para datos y un registro de modelos en el mes 5. Rollback mínimo: recuperar juntos el release de código y el checkpoint con su manifiesto anteriores y reiniciar. Los modelos nuevos se guardan como archivo y manifiesto nuevos, nunca sobrescribiendo el vigente.
 
-La API mantiene el contrato de modo A. El campo opcional multipart `evidence=true` agrega `window_evidence`, sin agregar `detections`. Cada respuesta identifica modelo, datos, política y hashes. El hash de la política también se valida al arrancar. Los logs omiten la lista extensa de ventanas; el JSON descargado sí la conserva.
+**Reentrenamiento.**
 
-El motor usa `channels_last` para las convoluciones, manteniendo pesos, tamaño de entrada y regla. `CHANNELS_LAST=0` permite comparar con la disposición anterior. La diferencia de velocidad depende del hardware; no se promete aceleración universal.
+| Elemento | Política |
+|---|---|
+| Disparadores | Revisión mensual; cambio de cámara, luz, pieza o proceso; 50 piezas nuevas etiquetadas por QA (cifra de trabajo, no garantía estadística); cambio persistente de puntuación, cobertura o tasa de «Repetir captura» |
+| Datos | Solo etiquetas confirmadas por QA (humano en el bucle). Nunca se entrena con predicciones del propio sistema. Se registran pieza, máquina, lote, sesión y vistas |
+| Sin fuga | División por máquina física y por pieza/sesión; fotos de una misma pieza nunca quedan en particiones distintas. Si solo hay una máquina, se declara la limitación |
+| Compuerta *champion/challenger* | El candidato se compara con el modelo vigente en validación y en un conjunto de prueba **fijo** confirmado por QA. Solo se promueve si cumple los límites de omisiones, falsos rechazos y latencia **acordados con QA antes de ver los resultados**; hoy IMACASA no ha definido esos límites, por lo que no se inventa un valor |
+| Despliegue | Piloto en sombra (sin rechazo automático) antes de operar; promoción con el procedimiento de CD y rollback descritos arriba |
 
-## Entrega y responsabilidades
+**Monitoreo.** Implementado: registro por solicitud (ID, hora UTC, hash de imagen, versiones, puntuación, umbral, cobertura, latencia, veredicto; sin contraseñas ni imágenes; rotación de 5 MB × 3) y `python -m scripts.summarize_logs logs/predictions.jsonl`, que resume tasas predichas, cercanía al umbral, cobertura y latencia. El ejemplo entregado proviene de pruebas locales. Propuesto: tablero central y alertas. La tasa predicha de `DEFECTO` no es la tasa real de defectos.
 
-Dockerfile, Compose y workflow se conservan como base para que el equipo los implemente y compruebe. No se han ejecutado aquí Docker, GitHub Actions, túnel público ni GPU local. El README no sustituye el informe final exigido por la rúbrica.
+## 6. Plan a 6 meses
 
-Fuentes de la revisión: [PatchCore, CVPR 2022](https://www.amazon.science/publications/towards-total-recall-in-industrial-anomaly-detection), [implementación oficial](https://github.com/amazon-science/patchcore-inspection), [memoria channels-last en PyTorch](https://docs.pytorch.org/tutorials/intermediate/memory_format_tutorial.html). No se transfieren métricas de MVTec a IMACASA.
+| Mes | Entregable | Responsable | Condición para avanzar |
+|---|---|---|---|
+| 1 | Catálogo de defectos y tolerancias firmado con QA; metas acordadas; compra del equipo | IMACASA (Calidad, Compras) · Equipo | Catálogo firmado y pedido emitido |
+| 2 | Cabina fabricada; cámara, luz y nodo instalados; servicio en la red local; tiempo por pieza medido | IMACASA (Mantenimiento) · Equipo | Captura repetible y tiempo por pieza < 10 s |
+| 3 | ~1,000 machetes (2,000 imágenes) de varios turnos y lotes, ≥ 250 defectuosos validados; modelo v1 | Operación y QA · Equipo | Datos separados por máquina y lote; modelo v1 medido contra el criterio de QA |
+| 4 | Piloto en sombra: el sistema opina sin rechazar; QA compara; tablero activo | QA · Equipo | Falsas alarmas y omisiones medidas contra las metas |
+| 5 | Reentrenamiento con casos confirmados; el nuevo modelo reemplaza al vigente solo si supera el criterio en el conjunto fijo; reversa probada | Equipo · QA | Modelo aprobado por QA |
+| 6 | Operación supervisada en PC08 (QA decide); informe de resultados y retorno; diseño de réplica | Gerencia · QA · Equipo | Decisión de gerencia: replicar |
+| 7–9 | Réplica en PC10 y PC12 con su propio catálogo y modelo | IMACASA · Equipo | Resultados de PC08 |
 
+**Riesgos y mitigación.** Pocos defectos reales al inicio → se arranca detectando piezas «distintas a las buenas» mientras QA acumula defectos confirmados. Reflejos del acero pulido y luz de planta → cabina cerrada con luz constante, medido antes de aprobar. Tiempo de respuesta y falsas alarmas → nodo con GPU, piloto en sombra y metas acordadas antes de ver resultados. **IMACASA aporta:** acceso a la línea y a las piezas, ≈ 250 h de QA y operación, taller para fabricar la cabina, espacio, energía y red, y un responsable con autoridad para aprobar el catálogo de defectos.
 
-## Comparación experimental de candidato
+## 7. Hardware, software y costos
 
-`python -m scripts.study_candidate` contrasta la distancia actual con una variante que normaliza los vectores a longitud uno. Calibra ambas con los mismos controles cruzados, evalúa las cinco fotos exploratorias originales y somete el caso fallido conocido PC08_164 a brillo 0.8/1.0/1.2. Es una prueba acotada, no un concurso de exactitud: no tenemos verdad de terreno ni conjunto independiente. Guarda resultados en `evidence/candidate_study.json` y nunca cambia el modelo activo.
+Precios de lista en USD, sin impuestos ni envío, consultados en diciembre de 2026, con fuentes y cálculo de horas en el anexo del informe. Los rangos son estimaciones del equipo; la compra requiere cotización local, y IMACASA debe recabar sus datos reales (reclamos, producción, tarifas) para afinarlos.
 
-`python -m scripts.compare_runtime --repeats 3` compara disposición original y channels-last de forma alternada, excluyendo una pasada de calentamiento por configuración. No ejecutar otra inferencia simultáneamente si se quieren interpretar los tiempos.
+| Rubro | Base | Rango |
+|---|---|---|
+| Cámara industrial 5 MP GigE, lente 12 mm, iluminación difusa y rasante | 1,550 | 980 – 2,830 |
+| Cabina con cuna y tope | 800 | 400 – 1,200 |
+| Nodo de cómputo industrial con GPU | 2,500 | 1,430 – 4,970 |
+| Pantalla táctil, red industrial y respaldo eléctrico | 900 | 550 – 1,400 |
+| Software (código abierto, sin licencias) | 0 | 0 |
+| Instalación y puesta en marcha | 600 | 400 – 800 |
+| Ingeniería (≈ 300 h × 20 USD) | 6,000 | 3,750 – 12,000 |
+| Personal de IMACASA (≈ 250 h) y cómputo de entrenamiento | 1,550 | 1,050 – 2,050 |
+| Imprevistos (10 %) | 1,390 | 860 – 2,530 |
+| **Total del piloto en PC08 (una vez)** | **15,290** | **9,420 – 27,780** |
+| Mantenimiento anual (≈ 10 % del equipo) | 575 | 340 – 1,560 |
 
-Las limitaciones escritas dentro de `models/politica_demo.json` son históricas del experimento v0.2: donde dicen que no existía contrato completo, esa restricción fue resuelta por esta aplicación. Se conserva el archivo exacto para mantener su hash y la trazabilidad de la evaluación; la ausencia de confianza calibrada sí continúa vigente.
+Cada estación adicional (PC10, PC12) cuesta ≈ 11,300 USD; tres estaciones, ≈ 37,800 USD. Punto de equilibrio: para recuperar el piloto en 12 meses, el sistema debe evitar pérdidas de unos 1,300 USD al mes (por ejemplo, 26 reclamos de 50 USD); IMACASA conoce sus cifras reales y debe confirmarlas.
 
+**Software:** Python 3.12, PyTorch, FastAPI, Docker/Compose, OpenCV; el software de la cámara (Basler pylon) es gratuito. **Cómputo:** CPU para pruebas; GPU (T4 medida) para la meta de < 10 s. El kit de desarrollo tipo Jetson sirve para pruebas, no como nodo definitivo.
 
-## Monitoreo mínimo implementado
+## 8. Estimación de datos
 
-```sh
-python -m scripts.summarize_logs logs/predictions.jsonl
+Supuesto base, a validar con QA en el mes 1: **1,000 machetes físicos** (2,000 imágenes, ambas caras), de los cuales **250 con defecto**. Las cantidades por defecto son supuestos de trabajo: la taxonomía real la define IMACASA. División **por máquina física**, nunca por foto.
+
+| Defecto (supuesto) | Piezas OK | Piezas con defecto | Entrenamiento | Validación | Prueba | Argumento |
+|---|---|---|---|---|---|---|
+| Golpes / abolladuras | — | 70 | 42 | 14 | 14 | Defecto frecuente en el enderezado; marca de mayor tamaño |
+| Rayas / marcas profundas | — | 60 | 36 | 12 | 12 | Visibles con luz rasante |
+| Óxido / manchas | — | 50 | 30 | 10 | 10 | Cambio de color/textura |
+| Rebabas / filo irregular | — | 40 | 24 | 8 | 8 | Requiere resolución alta del borde |
+| Grietas / fisuras | — | 30 | 18 | 6 | 6 | Poco frecuentes; mínimo viable |
+| **Piezas con defecto** | | **250** | **150** | **50** | **50** | |
+| **Piezas OK** | **750** | | **450** | **150** | **150** | Variedad de turnos, lotes y brillo |
+| **Total piezas** | 750 | 250 | 600 | 200 | 200 | × 2 caras = 2,000 imágenes |
+
+Qué se puede concluir con estas cantidades: en la prueba con 50 defectos, un acierto de 50 de 50 permite afirmar, con 95 % de confianza, un recall de al menos ≈ 94 % (regla de tres). Por tipo de defecto solo hay entre 6 y 14 piezas de prueba: con 6 de 6 aciertos el límite inferior es ≈ 61 %, así que el recall por tipo tendrá un intervalo amplio y se reportará como tal. Referencias: los conjuntos de detección de anomalías industriales, como MVTec AD (5,354 imágenes, 15 categorías) [Bergmann et al., 2021, *Int. J. Computer Vision* 129, 1038–1059](https://link.springer.com/article/10.1007/s11263-020-01400-4), se apoyan en cientos de imágenes buenas por categoría; no se transfieren sus métricas a IMACASA. Punto de partida real hoy: de 200 fotos de PC08 solo ≈ 25 muestran una hoja utilizable, no hay defectos reales confirmados y no hay taxonomía de IMACASA (`data/audit/`).
+
+## 9. Tres estaciones
+
+PC08 es la única estación implementada. PC10 (montaje) y PC12 (inyectado) usan la **misma arquitectura** con su propio modelo, catálogo de defectos y umbrales; ninguna decide por otra ni reutiliza umbrales. Un coordinador futuro asociaría `piece_id`, `station_id`, `capture_id`, `model_version` y `data_version`, y consolidaría los tres registros en un solo tablero de calidad con trazabilidad de la línea. `/info` declara PC10 y PC12 como «solo diseño».
+
+```
+ PC08 enderezado ─┐
+ PC10 montaje ────┼─► registro por pieza (foto, estación, modelo, veredicto) ─► tablero de calidad único
+ PC12 inyectado ──┘      cada estación: cámara + cabina + nodo + su propio modelo
 ```
 
-Produce `evidence/monitoring_summary.json`: número de solicitudes, hashes de imágenes, tasas de avisos predichos y cercanía al umbral, cobertura, latencia y versiones. El ejemplo entregado procede de pruebas locales, no de producción. No llamar a su tasa predicha “tasa real de defectos”, ni a hashes únicos “machetes físicos”. Investigar cambios persistentes antes de reentrenar; no automatizar etiquetas a partir de las propias predicciones.
+## 10. Estado del proyecto
 
+| Elemento | Estado |
+|---|---|
+| Servicio FastAPI, contrato, autenticación, Docker, interfaz | Hecho y probado localmente; Docker CPU lo ejecutó el equipo en Windows |
+| Pipeline de dos etapas con modelos entrenados | Hecho; entrenado con datos sintéticos y de una sola sesión |
+| Medición de latencia en GPU T4 | Hecha (sección 3), sin el clasificador |
+| CI en GitHub | Escrito, **no ejecutado todavía** |
+| Túnel público (ngrok) | **Pendiente de probar** desde otra red |
+| Pesos en *Release* de GitHub | **Pendiente de publicar** (`model-v0.6.7`) |
+| `INICIAR.bat`, `PROBAR.bat`, `DETENER.bat` | Escritos; **sin probar en Windows** |
+| DVC / MLflow, CD sin interrupción, tablero y base de datos | Propuestos; no implementados (el prototipo guarda un registro por inspección en archivo) |
+| Métricas sobre defectos reales de IMACASA | No existen; requieren los datos del plan |
+| Informe a IMACASA | `Reporte_IMACASA_v2` (3 páginas + anexo) |
 
-## Reconstrucción de los ejemplos de presentación
+Más detalle, comparado punto por punto con la rúbrica: `docs/RELEVO_ESTADO_VS_RUBRICA.md` y `docs/GUIA_PASO_A_PASO_EQUIPO.md`.
 
-`python -m scripts.make_examples` genera los tres PNG en una carpeta nueva `runs/generated_examples`, usando las fotos y polígonos auditados. Se comprobó que coinciden byte a byte con los ejemplos entregados. `examples/provenance.json` vincula cada PNG con su foto de origen y máscara. La máscara delimita superficie; no fue anotada como defecto.
+## 11. Interfaz
 
-En la revisión local, la candidata L2 mantuvo los cinco veredictos originales y no corrigió la inestabilidad por brillo de PC08_164. No fue promovida. La comparación de memoria en PC08_159, tres repeticiones medidas por configuración tras calentamiento, dio medianas 8.91 s (original) y 8.58 s (channels-last). Es una diferencia pequeña en una sola imagen/equipo, sin significancia estadística demostrada ni garantía en otros dispositivos.
+Acceso con usuario y contraseña; una guía de condiciones para tomar la foto; carga de una imagen; un solo botón **Inspeccionar automáticamente**; y el resultado (`OK`, `DEFECTO` o **Repetir captura**) con sus métricas: región, puntuación del clasificador y umbral, detector de apoyo, tiempo y cobertura. El contorno azul es la hoja localizada, no una caja de defecto. Capturas en `evidence/interfaz_v051_*.png`.
+
+## 12. Estructura y fuentes
+
+- `app/`: motor, API e interfaz servida por el mismo proceso. `models/`: manifiestos y política (los `.pt` se descargan). `scripts/`: entrenamiento, evaluación, benchmark, monitoreo. `docs/`: arquitectura, plan de datos, guías y notebooks de Kaggle. `evidence/`: resultados registrados. `tests/`: contrato, entradas inválidas, trazabilidad. `examples/`: fotos y casos de prueba.
+- No publicar `.env` ni logs. Subir imágenes de la empresa solo con autorización. Las 200 fotos originales van en `datos_originales/` (fuera de Git).
+
+Fuentes: [PatchCore (CVPR 2022)](https://www.amazon.science/publications/towards-total-recall-in-industrial-anomaly-detection) · [implementación oficial](https://github.com/amazon-science/patchcore-inspection) · [MVTec AD](https://link.springer.com/article/10.1007/s11263-020-01400-4) · [WideResNet50-2 en torchvision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.wide_resnet50_2.html) · [HTTP Basic en FastAPI](https://fastapi.tiangolo.com/advanced/security/http-basic-auth/) · [pylon (Basler)](https://baslerweb.com/en/software/pylon/pylon-viewer).
