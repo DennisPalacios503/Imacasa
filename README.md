@@ -4,6 +4,21 @@ Demostrador y propuesta de implementación de la estación **PC08 (enderezado)**
 
 > **Qué es y qué no es.** Es un prototipo funcional de extremo a extremo (foto → veredicto → registro) con modelos entrenados con pocas fotos de una sola sesión y defectos **dibujados por el equipo**. Demuestra el mecanismo; **no mide la precisión sobre defectos reales de IMACASA**, porque todavía no existen defectos reales confirmados por QA. Cada afirmación y su evidencia están en `docs/ESTADO_Y_ALCANCE.md`.
 
+## Limitaciones conocidas
+
+Resumen en un solo lugar de lo que este prototipo **no** demuestra. El detalle y la evidencia están en las secciones indicadas.
+
+1. **Datos escasos y de una sola sesión.** De unas 200 fotos originales solo unas 25 muestran una hoja utilizable, sin luz controlada; el resto son fotogramas de escena. Los modelos se entrenaron con ellas (sección 3).
+2. **Sin defectos reales confirmados.** El clasificador se entrenó con defectos sintéticos dibujados por el equipo. Sus métricas (AUROC por ventana 0.959, exactitud balanceada 0.95) son sobre esos defectos sintéticos y de la misma sesión: **no son una medida de desempeño industrial** (sección 3).
+3. **Casos donde falla, documentados.** El clasificador da `OK` en la única foto real con defecto visible (DSC00462); el detector de apoyo cambia PC08_164 de `OK` a `DEFECTO` al reducir el brillo (×0.8); DSC00440 pasa el localizador siendo un fotograma de afilado (sección 3).
+4. **Localizador poco generalizado.** Se ajustó con 29 fotos de una sola sesión y se midió con 5 (IoU 0.898, optimista); su generalización a otros turnos, lotes o luz no está medida.
+5. **Latencia medida solo en parte.** Los 3.0 s y 5.9 s son de una GPU T4 con el detector de apoyo; el clasificador no se midió. En CPU, un Docker de escritorio tardó unos 12–27 s con la foto estándar y más de 3 minutos con la grande (sección 3).
+6. **Todo veredicto requiere revisión humana.** El umbral viene de referencias sin validación industrial y la confianza que devuelve la API es un índice de separación no calibrado (`confidence_kind`, `industrial_validation: false`).
+7. **Propuesto, no implementado.** Despliegue sin interrupción (CD), DVC, MLflow, base de datos y tablero de calidad; PC10 y PC12 son solo diseño (secciones 5 y 9).
+8. **Costos y retorno son supuestos del equipo.** Horas, tarifas y el costo de USD 50 por reclamo no vienen de IMACASA; se reemplazan con sus datos en el mes 1 (sección 7).
+
+---
+
 ## Contenido
 
 1. [Cómo correrlo](#1-cómo-correrlo)
@@ -18,6 +33,8 @@ Demostrador y propuesta de implementación de la estación **PC08 (enderezado)**
 10. [Qué está hecho y qué falta](#10-estado-del-proyecto)
 11. [Interfaz](#11-interfaz)
 12. [Estructura del repositorio y fuentes](#12-estructura-y-fuentes)
+
+Limitaciones resumidas: [Limitaciones conocidas](#limitaciones-conocidas).
 
 ---
 
